@@ -8,12 +8,15 @@ import { sanityClient, urlFor } from "../sanity";
 import { GetServerSideProps } from "next";
 import { GoStar } from "react-icons/go";
 import { Tooltip } from "react-tippy";
+import { useI18n } from "../lib/i18n";
+import { formatDate } from "../lib/posts";
 
 interface Props {
   posts: [Post];
 }
 
 function Search({ posts }: Props) {
+  const { t, locale } = useI18n();
   const [searchTerm, setSearchTerm] = useState("");
 
   const router = useRouter();
@@ -28,7 +31,7 @@ function Search({ posts }: Props) {
             }}
             className="px-14 w-[100%] py-2 rounded-full border-gray-200 border-[1px] outline-none text-sm"
             type="text"
-            placeholder="Search.."
+            placeholder={t("legacy.searchPlaceholder")}
             name=""
             id=""
           />
@@ -40,7 +43,7 @@ function Search({ posts }: Props) {
       <div className="mb-32 mx-10">
         {searchTerm !== "" && (
           <div className={`${searchTerm ? "" : "  "}`}>
-            <h2 className="mt-4 capitalize font-bold text-xl">Search</h2>
+            <h2 className="mt-4 capitalize font-bold text-xl">{t("legacy.search")}</h2>
             <hr />
             {posts
               .filter((val) => {
@@ -81,7 +84,7 @@ function Search({ posts }: Props) {
 
                               <h2 className="text-xs text-gray-500">
                                 {" "}
-                                {new Date(post._createdAt).toDateString()}{" "}
+                                {formatDate(post._createdAt, locale)}{" "}
                               </h2>
                             </div>
 
@@ -113,7 +116,7 @@ function Search({ posts }: Props) {
           </div>
           <Tooltip
             // options
-            title="Not working yet"
+            title={t("legacy.notWorking")}
             position="bottom"
             trigger="mouseenter"
             arrow={true}

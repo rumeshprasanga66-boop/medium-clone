@@ -17,11 +17,15 @@ import firebase from "firebase/compat";
 export function Context({ children }) {
   const router = useRouter();
   const [fullname, setfullname] = useState("");
+  const [googleAuthErrorCode, setGoogleAuthErrorCode] = useState<string | null>(
+    null
+  );
   function createUser(email: string, password: string) {
     return createUserWithEmailAndPassword(auth, email, password);
   }
 
   function signUpWithGoogle() {
+    setGoogleAuthErrorCode(null);
     const provider = new GoogleAuthProvider();
     signInWithPopup(auth, provider)
       .then((res) => {
@@ -29,9 +33,11 @@ export function Context({ children }) {
       })
       .catch((err) => {
         console.log(err);
+        setGoogleAuthErrorCode(err?.code || "auth/unknown");
       });
   }
   function signInWithGoogle() {
+    setGoogleAuthErrorCode(null);
     const provider = new GoogleAuthProvider();
     signInWithPopup(auth, provider)
       .then((res) => {
@@ -39,6 +45,7 @@ export function Context({ children }) {
       })
       .catch((err) => {
         console.log(err);
+        setGoogleAuthErrorCode(err?.code || "auth/unknown");
       });
   }
 
@@ -53,8 +60,8 @@ export function Context({ children }) {
     };
   }, []);
   async function logout() {
-    router.reload();
     await signOut(auth);
+    router.reload();
   }
   // sign up & sign in
 
@@ -145,6 +152,8 @@ export function Context({ children }) {
         user,
         signInWithGoogle,
         signUpWithGoogle,
+        googleAuthErrorCode,
+        clearGoogleAuthError: () => setGoogleAuthErrorCode(null),
         logout,
         setfullname,
         fullname,

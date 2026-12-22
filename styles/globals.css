@@ -49,3 +49,105 @@ a {
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* Medium-style dark mode: override the hard-coded utility colors used across the legacy pages. */
+.dark body {
+  background-color: #191919;
+  color: #e6e6e6;
+}
+.dark .bg-white {
+  background-color: #191919 !important;
+}
+.dark .bg-gray-50 {
+  background-color: #1c1c1c !important;
+}
+.dark .bg-gray-100 {
+  background-color: #202020 !important;
+}
+.dark .bg-gray-200 {
+  background-color: #262626 !important;
+}
+.dark .bg-gray-800 {
+  background-color: #2a2a2a !important;
+}
+.dark .bg-gray-900 {
+  background-color: #101010 !important;
+}
+.dark .text-black,
+.dark .text-gray-900,
+.dark .text-gray-800 {
+  color: #f2f2f2 !important;
+}
+.dark .text-gray-700 {
+  color: #d6d6d6 !important;
+}
+.dark .text-gray-600 {
+  color: #b8b8b8 !important;
+}
+.dark .text-gray-500 {
+  color: #9b9b9b !important;
+}
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300 {
+  border-color: #333333 !important;
+}
+.dark .border-gray-400,
+.dark .border-gray-800 {
+  border-color: #3a3a3a !important;
+}
+.dark input,
+.dark textarea {
+  color: #f2f2f2;
+}
+
+@media (max-width: 639px) {
+  body {
+    padding-bottom: 64px;
+  }
+}
+
+.imagepaddingstyle p {
+  margin: 1.1em 0;
+  line-height: 1.7;
+}
+.imagepaddingstyle li {
+  margin: 0.45em 0;
+  line-height: 1.7;
+}
+.imagepaddingstyle ul,
+.imagepaddingstyle ol {
+  margin: 1.1em 0;
+  padding-left: 1.5em;
+  list-style: disc;
+}
+.imagepaddingstyle a {
+  text-decoration: underline;
+}
+.imagepaddingstyle pre {
+  margin: 1.5em 0;
+  overflow-x: auto;
+}
+
+
+/* Sinhala and Tamil need glyph coverage that Poppins does not provide. */
+html[lang="si"] body,
+html[lang="si"] .font-poppins,
+html[lang="si"] .font-serif {
+  font-family: "Noto Sans Sinhala", "Iskoola Pota", sans-serif !important;
+}
+
+html[lang="ta"] body,
+html[lang="ta"] .font-poppins,
+html[lang="ta"] .font-serif {
+  font-family: "Noto Sans Tamil", "Latha", sans-serif !important;
+}

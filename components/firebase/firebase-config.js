@@ -26,5 +26,5 @@ var firebaseApp = firebase.initializeApp({
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 var db = firebaseApp.firestore();
-export { db };
+export { db, firebaseConfig };
 export const auth = getAuth(app);

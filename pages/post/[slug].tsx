@@ -30,6 +30,36 @@ import { FcGoogle } from "react-icons/fc";
 import Link from "next/link";
 import { db } from "../../components/firebase/firebase-config";
 import { addDoc, collection } from "firebase/firestore";
+import { FaHandPaper } from "react-icons/fa";
+import { BiBookmark } from "react-icons/bi";
+import { BsBookmarkFill } from "react-icons/bs";
+import ReadingProgress from "../../components/ReadingProgress";
+import ShareMenu from "../../components/ShareMenu";
+import { useI18n } from "../../lib/i18n";
+import { useAccountCopy } from "../../lib/accountCopy";
+import { authErrorKey } from "../../lib/authErrors";
+import { GoogleDomainNotice } from "../../components/GoogleDomainNotice";
+import TableOfContents, { TocItem } from "../../components/TableOfContents";
+import {
+  useTranslatedPortableText,
+  useTranslatedPost,
+} from "../../lib/translate";
+import {
+  blockText,
+  formatDate,
+  inferTags,
+  readingTime,
+  tagSlug,
+} from "../../lib/posts";
+import {
+  loadLocalComments,
+  saveLocalComment,
+  useArticleFont,
+  useBookmarks,
+  useClaps,
+  useFollows,
+  LocalComment,
+} from "../../lib/store";
 
 // interface
 interface Props {
@@ -39,6 +69,14 @@ interface Props {
   posts: [Post];
 }
 // interface
+
+function headingId(text: string) {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
 // scroll to top
 function scrolltotop() {
@@ -52,6 +90,17 @@ function scrolltotop() {
 
 function Post({ post, posts }: Props) {
   const [searchTerm, setSearchTerm] = useState("");
+  const { t, locale } = useI18n();
+  const c = useAccountCopy(locale);
+  const {
+    body: displayBody,
+    description: displayDescription,
+    translating,
+  } = useTranslatedPost(post, locale, post.slug?.current);
+  const displayBio = useTranslatedPortableText(
+    Array.isArray(post.author.bio) ? post.author.bio : [],
+    locale
+  );
   const [submited, setsubmited] = useState(false);
   const [sign, setsign] = useState(0);
   const [issending, setissending] = useState(false);
@@ -64,6 +113,7 @@ function Post({ post, posts }: Props) {
     createUser,
     signInWithGoogle,
     signUpWithGoogle,
+    googleAuthErrorCode,
     logout,
     setfullname,
     fullname,
@@ -88,6 +138,19 @@ function Post({ post, posts }: Props) {
     setsuccesslogin,
     // sign in & sign up
   } = useAppContext();
+  const googleErrorBlock = googleAuthErrorCode ? (
+    <div className="mx-auto mt-2 max-w-[22rem] text-left">
+      <div className="flex items-start gap-2">
+        <BiErrorAlt className="mt-0.5 h-5 w-5 shrink-0 text-red-500" />
+        <p className="text-sm text-red-600 dark:text-red-400">
+          {c(authErrorKey(googleAuthErrorCode))}
+        </p>
+      </div>
+      {googleAuthErrorCode === "auth/unauthorized-domain" && (
+        <GoogleDomainNotice />
+      )}
+    </div>
+  ) : null;
   const [sentpopup, setsentpopup] = useState(false);
   const [commentside, setcommentside] = useState(false);
 
@@ -177,7 +240,30 @@ function Post({ post, posts }: Props) {
   const [commentfield, setCommentfield] = useState({
     comment: "",
   });
-  const [likefield, setlikefield] = useState(0);
+  const { claps, clap } = useClaps(post._id);
+  const { has: isSaved, toggle: toggleSave } = useBookmarks();
+  const saved = isSaved(post._id);
+  const { size, increase, decrease } = useArticleFont();
+  const [localComments, setLocalComments] = useState<LocalComment[]>([]);
+  const [savedLocally, setSavedLocally] = useState(false);
+  const authorSlug = (post.author as any)?.slug?.current || "";
+  const { isFollowing, toggle: toggleFollow } = useFollows();
+  const followed = isFollowing(authorSlug);
+  const comments: any[] = [...localComments, ...(post.comments || [])];
+  const tags = inferTags(post.title, displayDescription, blockText(displayBody));
+  const tocItems: TocItem[] = (displayBody || [])
+    .filter((block: any) => ["h1", "h2", "h3"].includes(block?.style))
+    .map((block: any) => {
+      const text = (block.children || [])
+        .map((child: any) => child.text || "")
+        .join("");
+      return { id: headingId(text), text, level: block.style === "h1" ? 1 : 2 };
+    })
+    .filter((item) => item.text);
+
+  useEffect(() => {
+    setLocalComments(loadLocalComments(post._id));
+  }, [post._id]);
 
   let data = {
     _id: post && post._id,
@@ -193,21 +279,30 @@ function Post({ post, posts }: Props) {
   async function handleSubmitform(e: any) {
     e.preventDefault();
     setissending(true);
-    await fetch("/api/createComment", {
-      method: "POST",
-      body: JSON.stringify(data),
-    })
-      .then(() => {
-        setsubmited(true);
-        setissending(false);
-        commentfield.comment = "";
-        setsentpopup(true);
-      })
-      .catch((err) => {
-        console.log(err);
-        setsubmited(false);
-        setsentpopup(false);
+    const localComment: LocalComment = {
+      _id: `local-${Date.now()}`,
+      name: (user && user.displayName) || "Guest reader",
+      comment: commentfield.comment,
+      _createdAt: new Date().toISOString(),
+      local: true,
+    };
+    try {
+      const response = await fetch("/api/createComment", {
+        method: "POST",
+        body: JSON.stringify(data),
       });
+      if (!response.ok) throw new Error("Comment could not be saved to Sanity");
+      setsubmited(true);
+      setSavedLocally(false);
+    } catch (err) {
+      setLocalComments(saveLocalComment(post._id, localComment));
+      setsubmited(true);
+      setSavedLocally(true);
+    } finally {
+      setissending(false);
+      setCommentfield({ comment: "" });
+      setsentpopup(true);
+    }
   }
 
   useEffect(() => {
@@ -234,23 +329,42 @@ function Post({ post, posts }: Props) {
   };
   const BlockRenderer = (props: any) => {
     const { style } = props.node;
+    const text = (props.node.children || [])
+      .map((child: any) => child.text || "")
+      .join("");
+    const id = headingId(text);
 
     if (style === "h1") {
       return (
-        <h1 className="text-[30px] font-bold text-gray-900  my-8">
-          - {props.children}
+        <h1
+          id={id}
+          className="scroll-mt-28 text-[30px] font-bold text-gray-900 my-8"
+        >
+          {props.children}
         </h1>
       );
     } else if (style === "h2") {
       return (
-        <h2 className="text-2xl font-bold text-gray-900  my-5">
-          - {props.children}
+        <h2
+          id={id}
+          className="scroll-mt-28 text-2xl font-bold text-gray-900 my-5"
+        >
+          {props.children}
         </h2>
+      );
+    } else if (style === "h3") {
+      return (
+        <h3
+          id={id}
+          className="scroll-mt-28 text-xl font-bold text-gray-900 my-4"
+        >
+          {props.children}
+        </h3>
       );
     } else if (style === "blockquote") {
       return (
         <blockquote className="text-gray-600 my-10 italic border-l-4 border-gray-900 pl-8">
-          - {props.children}
+          {props.children}
         </blockquote>
       );
     }
@@ -280,26 +394,13 @@ function Post({ post, posts }: Props) {
         });
     }
   }
-  const [followed, setfollowed] = useState(false);
-
   function Clickedfollow() {
-    const usermail = { userEmail: user?.email };
-
-    if (user) {
-      addDoc(collection(db, "Followed"), usermail)
-        .then(() => {
-          setfollowed((prev) => !prev);
-        })
-        .catch((error) => {
-          console.log(error.message);
-        });
-    } else {
-      setsignup(true);
-    }
+    toggleFollow(authorSlug);
   }
 
   return (
     <main className="font-poppins grid grid-cols-7 ">
+      <ReadingProgress />
       {/* First section */}
       <div className="xl:flex justify-end  h-full hidden relative  ">
         <div className="fixed justify-between  h-full px-6 py-12  col-span-1 flex flex-col ">
@@ -318,7 +419,7 @@ function Post({ post, posts }: Props) {
               <div>
                 <Tooltip
                   // options
-                  title="Home"
+                  title={t("nav.home")}
                   position="right"
                   trigger="mouseenter"
                   arrow={true}
@@ -332,7 +433,7 @@ function Post({ post, posts }: Props) {
             </Link>
             <Tooltip
               // options
-              title="Notifications"
+              title={t("nav.notifications")}
               position="right"
               trigger="mouseenter"
               arrow={true}
@@ -340,11 +441,11 @@ function Post({ post, posts }: Props) {
               hideDelay={0}
               distance={20}
             >
-              <Notif />{" "}
+              <Notif onClick={() => router.push("/notifications")} />
             </Tooltip>
             <Tooltip
               // options
-              title="Lists"
+              title={t("nav.readingList")}
               position="right"
               trigger="mouseenter"
               arrow={true}
@@ -352,11 +453,11 @@ function Post({ post, posts }: Props) {
               hideDelay={0}
               distance={20}
             >
-              <Readinglist />
+              <Readinglist onClick={() => router.push("/reading-list")} />
             </Tooltip>
             <Tooltip
               // options
-              title="Stories"
+              title={t("nav.write")}
               position="right"
               trigger="mouseenter"
               arrow={true}
@@ -364,7 +465,7 @@ function Post({ post, posts }: Props) {
               hideDelay={0}
               distance={20}
             >
-              <Stories />
+              <Stories onClick={() => router.push("/write")} />
             </Tooltip>
           </div>
           {user && (
@@ -402,7 +503,7 @@ function Post({ post, posts }: Props) {
                   onClick={logout}
                   className="text-gray-800 z-50 hover:text-black duration-75 text-md cursor-pointer"
                 >
-                  Sign out
+                  {t("nav.signOut")}
                 </h2>
                 <div className="my-4 border-b-[1px]  border-gray-400 w-full" />
                 <div className="flex justify-start space-x-4  items-center">
@@ -466,11 +567,11 @@ function Post({ post, posts }: Props) {
           </div>
           <div>
             <h1 className="text-2xl font-bold">
-              Thank You For Your Subscription
+              {t("post.subscribeThanks")}
             </h1>
 
             <h2>
-              You will be getting daily news about {post.author.name} posts
+              {t("post.subscribeDaily", { name: post.author.name })}
             </h2>
             <div className="mt-8">
               <span className="text-white px-8 py-2 rounded-md  bg-green-600">
@@ -486,7 +587,7 @@ function Post({ post, posts }: Props) {
         {copypopup && (
           <div className="fixed  m-10 mb-20 sm:mb-10  bottom-0 z-50 right-0 ">
             <div className="bg-gray-900  flex justify-between items-center text-white w-[18rem] md:w-[40rem] h-16 px-8 py-6 rounded-lg shadow-md">
-              <h1>Link copied!</h1>
+              <h1>{t("post.linkCopied")}</h1>
               <VscClose
                 onClick={() => setcopypopup(false)}
                 className="cursor-pointer h-6 w-6"
@@ -508,36 +609,6 @@ function Post({ post, posts }: Props) {
         </div>
 
         {/* bottom section */}
-        <div className="w-full   z-50 block sm:hidden px-[30px] py-[20px] fixed bg-gray-100 shadow-md bottom-0">
-          <div className="flex justify-between">
-            <Link href="/">
-              <div>
-                {router.pathname === "/" ? <HomePhone /> : <HomePhone />}
-              </div>
-            </Link>
-            {/* <Home /> */}
-            <Link href="/SearchCo">
-              <div>
-                <Search />
-              </div>
-            </Link>
-            <Tooltip
-              // options
-              title="Not working yet"
-              position="bottom"
-              trigger="mouseenter"
-              arrow={true}
-              delay={300}
-              hideDelay={0}
-              distance={20}
-            >
-              <div>
-                <ReadingList />
-              </div>
-            </Tooltip>
-          </div>
-        </div>
-        {/* bottom section */}
         <div className="wrapper z-0 mt-24 xl:mt-0 flex flex-col justify-center max-w-[800px] px-6">
           <div className="md:flex space-y-8  md:space-y-0 justify-between  items-center space-x-4 py-10 font-extralight text-sm">
             <div className="flex ">
@@ -550,68 +621,40 @@ function Post({ post, posts }: Props) {
               </div>
               <div className="pl-4">
                 <p className="font-medium text-base">
-                  <span className="text-gray-900">{post.author.name}</span>
+                  {authorSlug ? (
+                    <Link href={`/author/${authorSlug}`}>
+                      <span className="cursor-pointer text-gray-900 hover:underline">
+                        {post.author.name}
+                      </span>
+                    </Link>
+                  ) : (
+                    <span className="text-gray-900">{post.author.name}</span>
+                  )}
                 </p>
-                <div className="flex items-center ">
-                  <p className="text-gray-600">
-                    {new Date(post._createdAt).toDateString()}{" "}
-                  </p>
-                  <GoStar className="text-gray-500 ml-2 h-4" />
+                <div className="flex items-center flex-wrap gap-x-2 text-gray-600">
+                  <p>{formatDate(post._createdAt, locale)}</p>
+                  <span aria-hidden>·</span>
+                  <p>{t("common.minRead", { count: readingTime(blockText(displayBody)) })}</p>
+                  <GoStar className="text-gray-500 ml-1 h-4" />
                 </div>
               </div>
             </div>
 
             <div className="flex justify-end items-center space-x-6">
               <div className="border-[0.5px] sm:hidden border-gray-100 w-full"></div>
-
-              <Tooltip
-                // options
-                title="Share on Twitter"
-                position="top"
-                trigger="mouseenter"
-                arrow={true}
-                delay={300}
-                hideDelay={0}
-                distance={20}
+              <button
+                type="button"
+                onClick={() => toggleSave(post._id)}
+                aria-label={t("common.saveToReadingList")}
+                className="text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
               >
-                <BsTwitter className="h-[18px] w-[18px] text-gray-500 hover:text-gray-900 duration-300 cursor-pointer" />
-              </Tooltip>
-              <Tooltip
-                // options
-                title="Share on Facebook"
-                position="top"
-                trigger="mouseenter"
-                arrow={true}
-                delay={300}
-                distance={20}
-              >
-                <GrFacebook className="h-[17px] w-[17px] text-gray-500 hover:text-gray-900 duration-300 cursor-pointer" />
-              </Tooltip>
-              <Tooltip
-                // options
-                title="Share on Linkedin"
-                position="top"
-                trigger="mouseenter"
-                arrow={true}
-                delay={300}
-                distance={20}
-              >
-                <BsLinkedin className="h-[17px] w-[17px] text-gray-500 hover:text-gray-900 duration-300 cursor-pointer" />
-              </Tooltip>
-              <Tooltip
-                // options
-                title="Copy Link"
-                position="top"
-                trigger="mouseenter"
-                arrow={true}
-                delay={300}
-                distance={20}
-              >
-                <IoCopy
-                  onClick={copyCodeToClipboard}
-                  className="h-[17px] w-[17px] text-gray-500 hover:text-gray-900 duration-300 cursor-pointer"
-                />
-              </Tooltip>
+                {saved ? (
+                  <BsBookmarkFill className="h-5 w-5 text-green-600" />
+                ) : (
+                  <BiBookmark className="h-5 w-5" />
+                )}
+              </button>
+              <ShareMenu title={post.title} />
             </div>
           </div>
           {/* like x Comment fixed */}
@@ -630,7 +673,7 @@ function Post({ post, posts }: Props) {
                   <Tooltip
                     // options
 
-                    title="Likes"
+                    title={t("post.likes")}
                     position="top"
                     trigger="mouseenter"
                     arrow={true}
@@ -638,19 +681,20 @@ function Post({ post, posts }: Props) {
                     hideDelay={0}
                     distance={20}
                   >
-                    <div className="flex cursor-not-allowed items-center space-x-2 cursor-pointer">
-                      <Like />
-
-                      <span className="text-sm  text-gray-500">
-                        {likefield}
-                      </span>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={clap}
+                      className="flex items-center space-x-2 text-gray-500 hover:text-gray-900 dark:hover:text-white"
+                    >
+                      <FaHandPaper className="h-5 w-5" />
+                      <span className="text-sm">{claps}</span>
+                    </button>
                   </Tooltip>
                 </div>
                 <div className="flex space-x-2">
                   <Tooltip
                     // options
-                    title="Respond"
+                    title={t("post.respond")}
                     position="top"
                     trigger="mouseenter"
                     arrow={true}
@@ -664,7 +708,7 @@ function Post({ post, posts }: Props) {
                     >
                       <Comment />
                       <span className="text-sm text-gray-500">
-                        {post.comments.length}
+                        {comments.length}
                       </span>
                     </div>
                   </Tooltip>
@@ -680,7 +724,7 @@ function Post({ post, posts }: Props) {
               {post.title}
             </h1>
             <h2 className="text-[20px]  font-light text-gray-500">
-              {post.description}
+              {displayDescription}
             </h2>
             {isopen && (
               <div
@@ -700,13 +744,52 @@ function Post({ post, posts }: Props) {
               />
             </div>
           </article>
-          <div>
+
+          <div className="mt-6 flex items-center justify-between gap-4 border-y border-gray-200 py-3 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400">
+            <div className="flex flex-wrap gap-2">
+              {tags.map((tag) => (
+                <Link key={tag} href={`/tag/${tagSlug(tag)}`}>
+                  <span className="cursor-pointer rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-medium text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
+                    {tag}
+                  </span>
+                </Link>
+              ))}
+            </div>
+            <div className="flex shrink-0 items-center gap-1">
+              <button
+                type="button"
+                onClick={decrease}
+                aria-label={t("post.decreaseText")}
+                className="rounded px-2 py-1 hover:bg-gray-100 dark:hover:bg-gray-800"
+              >
+                A-
+              </button>
+              <button
+                type="button"
+                onClick={increase}
+                aria-label={t("post.increaseText")}
+                className="rounded px-2 py-1 hover:bg-gray-100 dark:hover:bg-gray-800"
+              >
+                A+
+              </button>
+            </div>
+          </div>
+
+          <TableOfContents items={tocItems} />
+
+          {translating && (
+            <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
+              {t("post.translating")}
+            </p>
+          )}
+
+          <div style={{ fontSize: `${size}px` }}>
             <BlockContent
-              blocks={post.body}
-              className="capitalize mt-6 imagepaddingstyle li link text-[20px]"
+              blocks={displayBody}
+              className="mt-6 imagepaddingstyle li link"
               dataset={process.env.NEXT_PUBLIC_SANITY_DATASET!}
               projectId={process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!}
-              content={post.body || []}
+              content={displayBody || []}
               serializers={{
                 types: {
                   block: BlockRenderer,
@@ -733,12 +816,12 @@ function Post({ post, posts }: Props) {
             >
               <div className="flex  items-center justify-between">
                 <h1 className="text-gray-900 font-bold text-xl">
-                  Responses ({post.comments.length})
+                  {t("post.responses", { count: comments.length })}
                 </h1>
                 <div className="flex  space-x-4 items-center">
                   <Tooltip
                     // options
-                    title="View Community Guidelines"
+                    title={t("post.communityGuidelines")}
                     position="bottom"
                     trigger="mouseenter"
                     arrow={true}
@@ -763,10 +846,12 @@ function Post({ post, posts }: Props) {
                   <CommentSent />
 
                   <h1 className="text-xl text-green-600 ">
-                    Your comment has been sent!
+                    {t("post.commentSent")}
                   </h1>
                   <h2 className="text-sm">
-                    once its gets approved it will display below!
+                    {savedLocally
+                      ? t("post.commentSentLocal")
+                      : t("post.commentSentRemote")}
                   </h2>
                 </div>
               ) : (
@@ -810,7 +895,7 @@ function Post({ post, posts }: Props) {
                     id="comment"
                     className="my-6 text-sm w-full outline-none"
                     autoFocus
-                    placeholder="what are your thoughts..."
+                    placeholder={t("post.commentPlaceholder")}
                     required
                   ></textarea>
 
@@ -819,13 +904,13 @@ function Post({ post, posts }: Props) {
                       onClick={() => setcommentside(false)}
                       className="text-gray-600 cursor-pointer hover:text-gray-900 duration-200"
                     >
-                      Cancel
+                      {t("post.cancel")}
                     </span>
 
                     <input
                       type="submit"
                       disabled={issending}
-                      value={issending ? "Response..." : "Response"}
+                      value={issending ? t("post.sending") : t("post.response")}
                       className={`${
                         response
                           ? "bg-green-200 pointer-events-none  text-white px-4 rounded-full py-2"
@@ -837,18 +922,18 @@ function Post({ post, posts }: Props) {
               )}
 
               <div className="">
-                {post.comments.length === 0 ? (
+                {comments.length === 0 ? (
                   <div className="my-[50%]">
                     <h2 className="text-xl text-gray-800">
-                      There are currently no responses for this story.
+                      {t("post.noResponses")}
                     </h2>
                     <h3 className="my-4 text-gray-700">
-                      Be the first to respond.
+                      {t("post.beFirst")}
                     </h3>
                   </div>
                 ) : (
                   <div>
-                    {post.comments.map((comment) => (
+                    {comments.map((comment) => (
                       <div key={comment._id}>
                         <div className=" flex items-center space-x-4 ">
                           <div className="rounded-full w-8 h-8 bg-green-600">
@@ -878,7 +963,7 @@ function Post({ post, posts }: Props) {
                               {comment.name} {comment.last}
                             </span>
                             <span className="text-sm text-gray-600">
-                              {new Date(comment._createdAt).toDateString()}
+                              {formatDate(comment._createdAt, locale)}
                             </span>
                           </div>
                         </div>
@@ -886,11 +971,14 @@ function Post({ post, posts }: Props) {
                           {"  "}
                           {comment.comment}
                         </p>
-                        <div className=" cursor-not-allowed items-center flex space-x-2">
-                          <Like />
-                          <span className="text-sm text-gray-500">
-                            {likefield}
-                          </span>
+                        <div className="flex items-center space-x-2 text-gray-500 dark:text-gray-400">
+                          <FaHandPaper className="h-4 w-4" />
+                          <span className="text-sm">{comment.likes || 0}</span>
+                          {comment.local && (
+                            <span className="text-[10px] uppercase tracking-wide text-gray-400">
+                              {t("post.savedLocally")}
+                            </span>
+                          )}
                         </div>
                         <div className="border-b-[1px] border-gray-200 my-4"></div>
                       </div>
@@ -913,7 +1001,7 @@ function Post({ post, posts }: Props) {
                 <Tooltip
                   // options
 
-                  title="Likes"
+                  title={t("post.likes")}
                   position="top"
                   trigger="mouseenter"
                   arrow={true}
@@ -921,17 +1009,20 @@ function Post({ post, posts }: Props) {
                   hideDelay={0}
                   distance={20}
                 >
-                  <div className="flex cursor-not-allowed space-x-2 cursor-pointer">
-                    <Like />
-
-                    <span className="text-sm text-gray-500">{likefield}</span>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={clap}
+                    className="flex items-center space-x-2 text-gray-500 hover:text-gray-900 dark:hover:text-white"
+                  >
+                    <FaHandPaper className="h-5 w-5" />
+                    <span className="text-sm">{claps}</span>
+                  </button>
                 </Tooltip>
               </div>
               <div className="flex space-x-2">
                 <Tooltip
                   // options
-                  title="Respond"
+                  title={t("post.respond")}
                   position="top"
                   trigger="mouseenter"
                   arrow={true}
@@ -945,27 +1036,26 @@ function Post({ post, posts }: Props) {
                   >
                     <Comment />
                     <span className="text-sm text-gray-500">
-                      {post.comments.length}
+                      {comments.length}
                     </span>
                   </div>
                 </Tooltip>
               </div>
             </div>
-            <div className="flex  cursor-not-allowed  space-x-2 ">
-              <Tooltip
-                // options
-                title="Not working yet"
-                position="top"
-                trigger="mouseenter"
-                arrow={true}
-                delay={300}
-                hideDelay={0}
-                distance={20}
+            <div className="flex items-center space-x-4 text-gray-500 dark:text-gray-400">
+              <button
+                type="button"
+                onClick={() => toggleSave(post._id)}
+                aria-label={t("common.saveToReadingList")}
+                className="hover:text-gray-900 dark:hover:text-white"
               >
-                <div className=" cursor-not-allowed flex space-x-2">
-                  <Save />
-                </div>
-              </Tooltip>
+                {saved ? (
+                  <BsBookmarkFill className="h-5 w-5 text-green-600" />
+                ) : (
+                  <BiBookmark className="h-5 w-5" />
+                )}
+              </button>
+              <ShareMenu title={post.title} />
             </div>
           </div>
 
@@ -974,16 +1064,16 @@ function Post({ post, posts }: Props) {
             {subs ? (
               <div>
                 <h1 className="text-2xl mb-2 capitalize font-bold">
-                  thank you for your subscription
+                  {t("post.subscribeThanks")}
                 </h1>
                 <h2>
-                  You will be getting daily news about {post.author.name} posts
+                  {t("post.subscribeDaily", { name: post.author.name })}
                 </h2>
               </div>
             ) : (
               <div className="z-0">
                 <h1 className="text-2xl font-bold">
-                  Get an email whenever {post.author.name} publishes.
+                  {t("post.subscribeHeading", { name: post.author.name })}
                 </h1>
                 <form
                   onSubmit={submit}
@@ -1007,7 +1097,7 @@ function Post({ post, posts }: Props) {
                           ? "block z-0   w-full py-2.5 px-0 text-sm text-gray-600 bg-transparent border-0 border-b-[1px]  appearance-none  dark:border-red-600 dark:focus:border-primary-100 focus:outline-none focus:ring-0 focus:border-red-600  peer"
                           : "block z-0 w-full py-2.5 px-0 text-sm text-gray-600 bg-transparent border-0 border-b-[1px]  appearance-none  dark:border-gray-400 dark:focus:border-primary-100 focus:outline-none focus:ring-0 focus:border-green-600  peer"
                       }`}
-                      placeholder="Your Email"
+                      placeholder={t("post.yourEmail")}
                       required
                     />{" "}
                     {emailErr && (
@@ -1021,22 +1111,17 @@ function Post({ post, posts }: Props) {
                   >
                     <div className="flex  justify-center items-center space-x-2 bg-green-600 hover:bg-green-700  duration-500 text-white py-[11px] px-0 sm:px-8 rounded-full">
                       <RiMailSendLine className="h-[23px] w-[23px]" />
-                      <span>Subscribe</span>
+                      <span>{t("post.subscribe")}</span>
                     </div>
                   </button>
                 </form>
                 {emailErr && (
                   <h2 className="text-red-500 pb-4 pt-4 sm:pt-0 text-sm">
-                    Enter a valid email address.
+                    {t("post.invalidEmail")}
                   </h2>
                 )}
                 <h2 className="pr-4 text-xs  pt-6">
-                  By signing up, you will create a Medium account if you don’t
-                  already have one. Review our{" "}
-                  <span className="cursor-pointer underline">
-                    Privacy Policy
-                  </span>{" "}
-                  for more information about our privacy practices.
+                  {t("post.subscribeNote")}
                 </h2>
               </div>
             )}
@@ -1045,7 +1130,7 @@ function Post({ post, posts }: Props) {
           <div className="py-12 ">
             <div className="flex items-center justify-between">
               <h1 className="capitalize text-xl font-medium">
-                more from {post.author.name}
+                {t("post.moreFrom", { name: post.author.name })}
               </h1>
               <div className="flex space-x-4">
                 <button
@@ -1057,7 +1142,7 @@ function Post({ post, posts }: Props) {
                       : "bg-green-600 rounded-full hover:bg-green-700 duration-500  px-4 py-2 text-white"
                   }`}
                 >
-                  {followed ? "Following" : "Follow"}
+                  {followed ? t("common.following") : t("common.follow")}
                 </button>
                 <div
                   onClick={ClickedMail}
@@ -1072,7 +1157,7 @@ function Post({ post, posts }: Props) {
               <BlockContent
                 dataset={process.env.NEXT_PUBLIC_SANITY_DATASET!}
                 projectId={process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!}
-                blocks={post.author.bio}
+                blocks={displayBio}
               />
             </div>
             <div className="w-full">
@@ -1082,7 +1167,7 @@ function Post({ post, posts }: Props) {
                   <div className="space-y-2 flex flex-col  cursor-pointer">
                     <div>
                       <p className="text-sm text-gray-500">
-                        {new Date(post._createdAt).toDateString()}
+                        {formatDate(post._createdAt, locale)}
                       </p>
                       <p className="sm:text-[21px] text-[18px]  font-semibold ">
                         {post.title}
@@ -1092,7 +1177,7 @@ function Post({ post, posts }: Props) {
                       <BlockContent
                         dataset={process.env.NEXT_PUBLIC_SANITY_DATASET!}
                         projectId={process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!}
-                        blocks={post.body.slice(0, 2)}
+                        blocks={displayBody.slice(0, 2)}
                       />
                     </div>
                   </div>
@@ -1108,27 +1193,21 @@ function Post({ post, posts }: Props) {
               {/* write on medium */}
               <div className="border-b-[1px] border-gray-200 my-10 " />
               <div className="flex justify-center items-center space-x-4">
-                <h1>Share your ideas with millions of readers.</h1>
-                <Tooltip
-                  // options
-                  title="Not Working Yet"
-                  position="right"
-                  trigger="mouseenter"
-                  arrow={true}
-                  delay={300}
-                  hideDelay={0}
-                  distance={20}
-                >
-                  <button className="bg-gray-800 cursor-not-allowed text-sm hover:bg-gray-900 duration-500 px-4 py-2 text-white rounded-full">
-                    Write on medium
-                  </button>
-                </Tooltip>
+                <h1>{t("post.shareIdeas")}</h1>
+                <Link href="/write">
+                  <span className="cursor-pointer rounded-full bg-gray-800 px-4 py-2 text-sm text-white duration-500 hover:bg-gray-900">
+                    {t("nav.writeStory")}
+                  </span>
+                </Link>
               </div>
               {/* write on medium */}
 
               {/* posts on map */}
               <div className="border-b-[1px] border-gray-200 my-10 " />
-              {posts.slice(0, 10)?.map((post) => (
+              {posts
+                .filter((item) => item._id !== post._id)
+                .slice(0, 5)
+                .map((post) => (
                 <div key={post._id}>
                   <Link
                     passHref
@@ -1139,7 +1218,7 @@ function Post({ post, posts }: Props) {
                       <div className="space-y-2 flex flex-col  cursor-pointer">
                         <div>
                           <p className="text-sm text-gray-500">
-                            {new Date(post._createdAt).toDateString()}
+                            {formatDate(post._createdAt, locale)}
                           </p>
                           <p className="sm:text-[21px] text-[18px]  font-semibold ">
                             {post.title}
@@ -1148,13 +1227,13 @@ function Post({ post, posts }: Props) {
                         <div className="sm:line-clamp-3 line-clamp-2 text-[13px] sm:text-[15px] text-gray-900">
                           {" "}
                           <BlockContent
-                            blocks={post.body.slice(0, 2)}
+                            blocks={displayBody.slice(0, 2)}
                             className="capitalize text-[16px]"
                             dataset={process.env.NEXT_PUBLIC_SANITY_DATASET!}
                             projectId={
                               process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!
                             }
-                            content={post.body.slice(0, 2) || []}
+                            content={displayBody.slice(0, 2) || []}
                             serializers={{
                               types: {
                                 code: CodeRenderer,
@@ -1190,21 +1269,16 @@ function Post({ post, posts }: Props) {
         >
           {!user && (
             <div className="space-x-8">
-              <button
-                onClick={() => setsignup(true)}
-                className="bg-gray-800 hover:bg-gray-900 duration-500 px-16 py-2 rounded-full text-white"
-              >
-                Get started
-              </button>
-              <button
-                onClick={() => {
-                  setsignup(true);
-                  setsign(1);
-                }}
-                className="text-black hover:text-green-600"
-              >
-                Sign in
-              </button>
+              <Link href="/signup">
+                <span className="inline-block bg-gray-800 hover:bg-gray-900 duration-500 px-16 py-2 rounded-full text-white">
+                  {t("nav.getStarted")}
+                </span>
+              </Link>
+              <Link href="/signin">
+                <span className="text-black hover:text-green-600">
+                  {t("nav.signIn")}
+                </span>
+              </Link>
             </div>
           )}
           <div className="w-full py-10 relative">
@@ -1212,9 +1286,14 @@ function Post({ post, posts }: Props) {
               onChange={(e) => {
                 setSearchTerm(e.target.value);
               }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && searchTerm.trim()) {
+                  router.push(`/search?q=${encodeURIComponent(searchTerm.trim())}`);
+                }
+              }}
               className="px-12 w-[100%] py-2 rounded-full border-gray-200 border-[1px] outline-none text-sm"
               type="text"
-              placeholder="Search.."
+              placeholder={t("post.searchPlaceholder")}
               name=""
               id=""
             />
@@ -1229,7 +1308,7 @@ function Post({ post, posts }: Props) {
                     : "bg-gray-100 w-[330px]  top-[200px]  absolute p-4 space-y-2 rounded-md shadow-lg backdrop-blur-xl"
                 }`}
               >
-                <h2 className="mt-4">From Medium</h2>
+                <h2 className="mt-4">{t("post.fromMedium")}</h2>
                 <hr />
                 {posts
                   .filter((val) => {
@@ -1258,9 +1337,7 @@ function Post({ post, posts }: Props) {
 
                                 <h2 className="text-xs text-gray-500">
                                   {" "}
-                                  {new Date(
-                                    post._createdAt
-                                  ).toDateString()}{" "}
+                                  {formatDate(post._createdAt, locale)}{" "}
                                 </h2>
                               </div>
                             </div>
@@ -1287,12 +1364,12 @@ function Post({ post, posts }: Props) {
                   className=""
                   dataset={process.env.NEXT_PUBLIC_SANITY_DATASET!}
                   projectId={process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!}
-                  blocks={post.author.bio}
+                  blocks={displayBio}
                 />
               </h2>
               <div className="py-4 flex items-center space-x-4">
                 <button
-                  value={followed ? "Followed" : "Follow"}
+                  value={followed ? t("post.followed") : t("common.follow")}
                   onClick={Clickedfollow}
                   className={`${
                     followed
@@ -1300,7 +1377,7 @@ function Post({ post, posts }: Props) {
                       : "bg-green-600 rounded-full hover:bg-green-700 duration-500  px-4 py-2 text-white"
                   }`}
                 >
-                  {followed ? "Following" : "Follow"}
+                  {followed ? t("common.following") : t("common.follow")}
                 </button>
                 <div
                   onClick={ClickedMail}
@@ -1311,7 +1388,7 @@ function Post({ post, posts }: Props) {
               </div>
               <div className="py-4">
                 <h2 className="text-gray-900 text-md font-semibold capitalize">
-                  more from medium
+                  {t("post.moreFromMedium")}
                 </h2>
                 <div className="py-6">
                   {posts.slice(0, 5)?.map((post) => (
@@ -1350,41 +1427,24 @@ function Post({ post, posts }: Props) {
                     </Link>
                   ))}
                 </div>
-                <div className="text-xs mt-10">
-                  <span className="cursor-pointer text-gray-500 hover:text-gray-900 duration-100 pr-4">
-                    Help
-                  </span>
-
-                  <span className="cursor-pointer text-gray-500 hover:text-gray-900 duration-100 pr-4">
-                    Status
-                  </span>
-
-                  <span className="cursor-pointer text-gray-500 hover:text-gray-900 duration-100 pr-4">
-                    Writers
-                  </span>
-
-                  <span className="cursor-pointer text-gray-500 hover:text-gray-900 duration-100 pr-4">
-                    Blog
-                  </span>
-
-                  <span className="cursor-pointer text-gray-500 hover:text-gray-900 duration-100 pr-4">
-                    Careers
-                  </span>
-
-                  <span className="cursor-pointer text-gray-500 hover:text-gray-900 duration-100 pr-4">
-                    Privacy
-                  </span>
-                  <br />
-                  <span className="cursor-pointer text-gray-500 hover:text-gray-900 duration-100 pr-4">
-                    Terms
-                  </span>
-
-                  <span className="cursor-pointer text-gray-500 hover:text-gray-900 duration-100 pr-4">
-                    About
-                  </span>
-                  <span className="cursor-pointer text-gray-500 hover:text-gray-900 duration-100 pr-4">
-                    Knowable
-                  </span>
+                <div className="text-xs mt-10 flex flex-wrap gap-y-2">
+                  {[
+                    [t("info.help"), "/info/help"],
+                    [t("info.status"), "/info/status"],
+                    [t("info.writers"), "/info/writers"],
+                    [t("info.blog"), "/info/blog"],
+                    [t("info.careers"), "/info/careers"],
+                    [t("info.privacy"), "/info/privacy"],
+                    [t("info.terms"), "/info/terms"],
+                    [t("info.about"), "/info/about"],
+                    [t("info.knowable"), "/info/knowable"],
+                  ].map(([label, href]) => (
+                    <Link key={href} href={href}>
+                      <span className="cursor-pointer text-gray-500 hover:text-gray-900 duration-100 pr-4">
+                        {label}
+                      </span>
+                    </Link>
+                  ))}
                 </div>
               </div>
             </div>
@@ -1425,11 +1485,9 @@ function Post({ post, posts }: Props) {
                     <div className="px-10  md:-translate-0 absolute w-full m-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
                       <div className="">
                         <div className="capitalize flex-col font-poppins text-2xl  flex justify-center my-10">
-                          <h1 className="py-10">Join Medium.</h1>
+                          <h1 className="py-10">{t("auth.join")}</h1>
                           <h2 className="text-sm max-w-[24rem] m-auto">
-                            Create an account to receive great stories in your
-                            inbox, personalize your homepage, and follow authors
-                            and topics that you love.
+                            {t("auth.joinBody")}
                           </h2>
                         </div>
                         <div>
@@ -1438,8 +1496,9 @@ function Post({ post, posts }: Props) {
                             className="flex w-fit m-auto  items-center justify-center space-x-4 border-[1px] mb-[13px] px-4 py-2 cursor-pointer  border-gray-600 hover:border-gray-900 rounded-full font-poppins text-sm text-gray-800"
                           >
                             <FcGoogle className="h-[19px] w-[19px]" />
-                            <h2>Sign up with Google</h2>
+                            <h2>{t("auth.signUpGoogle")}</h2>
                           </div>
+                          {googleErrorBlock}
                           <div
                             onClick={() => {
                               setsign(2);
@@ -1447,24 +1506,22 @@ function Post({ post, posts }: Props) {
                             className="flex w-fit m-auto  items-center justify-center space-x-4 border-[1px] mb-10 px-[21px] py-2 cursor-pointer  border-gray-600 hover:border-gray-900 rounded-full font-poppins text-sm text-gray-800"
                           >
                             <IoMailOutline className="h-[19px] w-[19px] text-black" />
-                            <h2>Sign up with Email </h2>
+                            <h2>{t("auth.signUpEmail")}</h2>
                           </div>
                         </div>
                         <div className="font-poppins mb-16 text-sm flex justify-center">
-                          Already have an account? {"  "}
+                          {t("auth.haveAccount")} {"  "}
                           <span
                             onClick={() => setsign(1)}
                             className="text-green-600 cursor-pointer font-bold ml-2"
                           >
                             {" "}
-                            Sign in
+                            {t("nav.signIn")}
                           </span>
                         </div>
                         <div className="font-poppins  mb-20   text-center text-gray-600 text-xs flex justify-center items-center">
                           <h2>
-                            Click “Sign Up” to agree to Medium’s Terms of
-                            Service and acknowledge that Medium’s Privacy Policy
-                            applies to you.
+                            {t("auth.termsSignUp")}
                           </h2>
                         </div>
                       </div>
@@ -1506,7 +1563,7 @@ function Post({ post, posts }: Props) {
                     <div className="px-10  md:-translate-0 absolute w-full m-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
                       <div className="">
                         <div className="capitalize  font-poppins text-2xl  flex justify-center py-10">
-                          <h1>Welcome back.</h1>
+                          <h1>{t("auth.welcomeBack")}</h1>
                         </div>
                         <div>
                           <div
@@ -1514,8 +1571,9 @@ function Post({ post, posts }: Props) {
                             className="flex w-fit m-auto  items-center justify-center space-x-4 border-[1px] mb-[13px] px-4 py-2 cursor-pointer  border-gray-600 hover:border-gray-900 rounded-full font-poppins text-sm text-gray-800"
                           >
                             <FcGoogle />
-                            <h2>Sign in with Google</h2>
+                            <h2>{t("auth.signInGoogle")}</h2>
                           </div>
+                          {googleErrorBlock}
                           <div
                             onClick={() => {
                               setsign(3);
@@ -1523,24 +1581,22 @@ function Post({ post, posts }: Props) {
                             className="flex w-fit m-auto  items-center justify-center space-x-4 border-[1px] mb-10 px-[21px] py-2 cursor-pointer  border-gray-600 hover:border-gray-900 rounded-full font-poppins text-sm text-gray-800"
                           >
                             <IoMailOutline className="h-[19px] w-[19px] text-black" />
-                            <h2>Sign in with Email </h2>
+                            <h2>{t("auth.signInEmail")}</h2>
                           </div>
                         </div>
                         <div className="font-poppins mb-16 text-sm flex justify-center">
-                          No account?
+                          {t("auth.noAccount")}
                           <span
                             onClick={() => setsign(0)}
                             className="text-green-600 cursor-pointer font-bold ml-2"
                           >
                             {" "}
-                            Create one
+                            {t("auth.createOne")}
                           </span>
                         </div>
                         <div className="font-poppins  mb-20   text-center text-gray-600 text-xs flex justify-center items-center">
                           <h2>
-                            Click “Sign In” to agree to Medium’s Terms of
-                            Service and acknowledge that Medium’s Privacy Policy
-                            applies to you.
+                            {t("auth.termsSignIn")}
                           </h2>
                         </div>
                       </div>
@@ -1582,9 +1638,9 @@ function Post({ post, posts }: Props) {
                     <div className="px-10  md:-translate-0 absolute w-full m-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
                       <div className="">
                         <div className="capitalize flex flex-col  font-poppins text-2xl  space-y-2 justify-center py-10">
-                          <h1>Sign up with email</h1>
+                          <h1>{t("auth.signUpEmailTitle")}</h1>
                           <h2 className="capitalize  font-poppins text-sm  ">
-                            Enter your email address to create an account.
+                            {t("auth.signUpEmailBody")}
                           </h2>
                         </div>
                         <form
@@ -1595,7 +1651,7 @@ function Post({ post, posts }: Props) {
                             className="text-gray-900 text-sm"
                             htmlFor="email"
                           >
-                            Your Email
+                            {t("auth.yourEmail")}
                           </label>
                           <input
                             id="email"
@@ -1612,7 +1668,7 @@ function Post({ post, posts }: Props) {
                             className="text-gray-900 text-sm mt-4"
                             htmlFor="password"
                           >
-                            Your password
+                            {t("auth.yourPassword")}
                           </label>
                           <input
                             onChange={(e) => {
@@ -1628,13 +1684,13 @@ function Post({ post, posts }: Props) {
                           <input
                             className="px-8 mt-4 w-[70%] m-auto py-2 bg-gray-900 cursor-pointer hover:bg-black duration-100 rounded-full text-white"
                             type="submit"
-                            value={successlogin ? "Successed" : "Continue"}
+                            value={successlogin ? t("auth.success") : t("auth.continue")}
                           />
                           {messageerr && (
                             <div className="mt-4 flex justify-start space-x-[8px] items-center">
                               <BiErrorAlt className="text-red-500 h-6" />
                               <h2 className="text-red-500">
-                                Invalid mail or password
+                                {t("auth.invalidCreds")}
                               </h2>
                             </div>
                           )}
@@ -1642,14 +1698,14 @@ function Post({ post, posts }: Props) {
                             <div className="mt-4 flex justify-start space-x-[8px] items-center">
                               <BiErrorAlt className="text-red-500 h-6" />
                               <h2 className="text-red-500">
-                                Email already in use
+                                {t("auth.emailInUse")}
                               </h2>
                             </div>
                           )}
                           {messageerr2 && (
                             <div className="mt-4 flex justify-start space-x-[8px] items-center">
                               <BiErrorAlt className="text-red-500 h-6" />
-                              <h2 className="text-red-500">Weak Password</h2>
+                              <h2 className="text-red-500">{t("auth.weakPassword")}</h2>
                             </div>
                           )}
                         </form>
@@ -1661,7 +1717,7 @@ function Post({ post, posts }: Props) {
                           <BsChevronLeft className="text-green-600 h-4 w-4" />
                           <span className="text-green-600 cursor-pointer  ml-2">
                             {" "}
-                            All sign up options
+                            {t("auth.allSignUpOptions")}
                           </span>
                         </div>
                       </div>
@@ -1703,10 +1759,9 @@ function Post({ post, posts }: Props) {
                     <div className="px-10 mt-6   md:-translate-0 absolute w-full m-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
                       <div className="">
                         <div className="capitalize flex flex-col  font-poppins text-2xl  space-y-2 justify-center py-10">
-                          <h1>Sign in with email</h1>
+                          <h1>{t("auth.signInEmailTitle")}</h1>
                           <h2 className="capitalize px-12 font-poppins text-sm  ">
-                            Enter the email address & password associated with
-                            your account, and we’ll send you right to home page.
+                            {t("auth.signInEmailBody")}
                           </h2>
                         </div>
                         <form
@@ -1717,7 +1772,7 @@ function Post({ post, posts }: Props) {
                             className="text-gray-900 text-sm"
                             htmlFor="email"
                           >
-                            Your Email
+                            {t("auth.yourEmail")}
                           </label>
                           <input
                             id="email"
@@ -1734,7 +1789,7 @@ function Post({ post, posts }: Props) {
                             className="text-gray-900 text-sm mt-4"
                             htmlFor="password"
                           >
-                            Your password
+                            {t("auth.yourPassword")}
                           </label>
                           <input
                             onChange={(e) => {
@@ -1750,13 +1805,13 @@ function Post({ post, posts }: Props) {
                           <input
                             className="px-8 mt-8 w-[70%] m-auto py-2 bg-gray-900 cursor-pointer hover:bg-black duration-100 rounded-full text-white"
                             type="submit"
-                            value="Continue"
+                            value={t("auth.continue")}
                           />
                           {messageerr && (
                             <div className="mt-4 flex justify-start space-x-[8px] items-center">
                               <BiErrorAlt className="text-red-500 h-6" />
                               <h2 className="text-red-500">
-                                Invalid mail or password
+                                {t("auth.invalidCreds")}
                               </h2>
                             </div>
                           )}
@@ -1764,14 +1819,14 @@ function Post({ post, posts }: Props) {
                             <div className="mt-4 flex justify-start space-x-[8px] items-center">
                               <BiErrorAlt className="text-red-500 h-6" />
                               <h2 className="text-red-500">
-                                Email already in use
+                                {t("auth.emailInUse")}
                               </h2>
                             </div>
                           )}
                           {messageerr2 && (
                             <div className="mt-4 flex justify-start space-x-[8px] items-center">
                               <BiErrorAlt className="text-red-500 h-6" />
-                              <h2 className="text-red-500">Weak Password</h2>
+                              <h2 className="text-red-500">{t("auth.weakPassword")}</h2>
                             </div>
                           )}
                         </form>
@@ -1783,7 +1838,7 @@ function Post({ post, posts }: Props) {
                           <BsChevronLeft className="text-green-600 h-4 w-4" />
                           <span className="text-green-600 cursor-pointer  ml-2">
                             {" "}
-                            All sign up options
+                            {t("auth.allSignUpOptions")}
                           </span>
                         </div>
                       </div>
@@ -1836,6 +1891,7 @@ export const getServerSideProps: GetServerSideProps = async ({ params }) => {
         bio,
         last,
         image,
+        slug,
         "imageUrl": image.asset->url
       },
       "comments": *[
@@ -2211,10 +2267,11 @@ function HomePhone() {
   );
 }
 
-function Notif() {
+function Notif({ onClick }: { onClick?: () => void }) {
   return (
     <svg
-      className="cursor-not-allowed  text-gray-800 hover:text-black duration-100"
+      onClick={onClick}
+      className="cursor-pointer  text-gray-800 hover:text-black duration-100"
       width="24"
       height="24"
       viewBox="0 0 24 24"
@@ -2234,10 +2291,11 @@ function Notif() {
     </svg>
   );
 }
-function Stories() {
+function Stories({ onClick }: { onClick?: () => void }) {
   return (
     <svg
-      className="cursor-not-allowed  text-gray-800 hover:text-black duration-100"
+      onClick={onClick}
+      className="cursor-pointer  text-gray-800 hover:text-black duration-100"
       width="24"
       height="24"
       viewBox="0 0 24 24"
@@ -2293,10 +2351,11 @@ function ReadingList() {
     </svg>
   );
 }
-function Readinglist() {
+function Readinglist({ onClick }: { onClick?: () => void }) {
   return (
     <svg
-      className="cursor-not-allowed  text-gray-800 hover:text-black duration-100"
+      onClick={onClick}
+      className="cursor-pointer  text-gray-800 hover:text-black duration-100"
       width="24"
       height="24"
       viewBox="0 0 24 24"

@@ -1,22 +1,42 @@
-import React, { useState, createContext } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { VscClose } from "react-icons/vsc";
 import { FcGoogle } from "react-icons/fc";
 import { useAppContext } from "../components/context";
 import { BsChevronLeft } from "react-icons/bs";
 import { BiErrorAlt } from "react-icons/bi";
 import { IoMailOutline } from "react-icons/io5";
-import { addDoc, collection } from "firebase/firestore";
-import { db } from "../components/firebase/firebase-config";
-
-const AppContext = createContext(null);
+import {
+  FiBookmark,
+  FiEdit3,
+  FiHome,
+  FiMoon,
+  FiSearch,
+  FiSun,
+  FiUser,
+} from "react-icons/fi";
+import { useBookmarks, useTheme } from "../lib/store";
+import { LOCALES, useI18n } from "../lib/i18n";
+import { useAccountCopy } from "../lib/accountCopy";
+import { useAccountProfile } from "../lib/account";
+import { authErrorKey } from "../lib/authErrors";
+import { GoogleDomainNotice } from "./GoogleDomainNotice";
 
 export function Header() {
   const [signup, setsignup] = useState(false);
+  const router = useRouter();
+  const { theme, toggle: toggleTheme } = useTheme();
+  const { count: savedCount } = useBookmarks();
+  const { t, locale, setLocale } = useI18n();
+  const c = useAccountCopy(locale);
+  const { profile } = useAccountProfile();
+  const [searchTerm, setSearchTerm] = useState("");
   const {
     user,
     signInWithGoogle,
     signUpWithGoogle,
+    googleAuthErrorCode,
     logout,
     setfullname,
     fullname,
@@ -45,139 +65,280 @@ export function Header() {
   const [usersetting, setusersetting] = useState(false);
 
   const displayName = user && user.displayName;
-  const [followed, setfollowed] = useState(false);
+  const googleErrorBlock = googleAuthErrorCode ? (
+    <div className="mx-auto mt-2 max-w-[22rem] text-left">
+      <div className="flex items-start gap-2">
+        <BiErrorAlt className="mt-0.5 h-5 w-5 shrink-0 text-red-500" />
+        <p className="text-sm text-red-600 dark:text-red-400">
+          {c(authErrorKey(googleAuthErrorCode))}
+        </p>
+      </div>
+      {googleAuthErrorCode === "auth/unauthorized-domain" && (
+        <GoogleDomainNotice />
+      )}
+    </div>
+  ) : null;
 
-  function Clickedfollow() {
-    const usermail = { userEmail: user?.email };
-
-    if (user) {
-      addDoc(collection(db, "Followed"), usermail)
-        .then(() => {
-          setfollowed((prev) => !prev);
-        })
-        .catch((error) => {
-          console.log(error.message);
-        });
-    } else {
-      setsignup(true);
-    }
+  function submitSearch(event: React.FormEvent) {
+    event.preventDefault();
+    const term = searchTerm.trim();
+    router.push(term ? `/search?q=${encodeURIComponent(term)}` : "/search");
   }
+
   return (
-    <div className="bg-white fixed inset-x-0 top-0 shadow-lg  z-10">
-      <header className="flex   justify-between font-poppins items-center p-3 sm:p-5 wrapper">
-        <div className="flex items-center space-x-0 sm:space-x-5">
+    <div className="fixed inset-x-0 top-0 z-10 border-b border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-[#191919]">
+      <header className="wrapper flex h-[74px] items-center justify-between px-4 font-poppins sm:px-6">
+        <div className="flex items-center gap-7">
           <Link passHref href="/">
             <img
               src="https://miro.medium.com/max/8978/1*s986xIGqhfsN8U--09_AdA.png"
-              alt=""
-              className="h-10 hidden sm:block cursor-pointer"
+              alt="Medium"
+              className="hidden h-9 cursor-pointer sm:block"
             />
           </Link>
           <Link passHref href="/">
             <img
               src="https://cdn3.iconfinder.com/data/icons/social-media-black-white-2/1151/Medium_logo_-_black-512.png"
-              alt=""
-              className="h-14 sm:hidden cursor-pointer"
+              alt="Medium"
+              className="h-11 cursor-pointer sm:hidden"
             />
           </Link>
-          <div className="hidden md:inline-flex items-center space-x-5">
-            <h3 className="cursor-pointer">About</h3>
-            <h3 className="cursor-pointer">Contact</h3>
-            <h3
-              onClick={Clickedfollow}
-              className={`${
-                followed
-                  ? "border-[1px] cursor-pointer rounded-full border-green-600 hover:border-green-800 duration-500  px-6 py-2 text-gray-900"
-                  : "bg-green-600 cursor-pointer rounded-full hover:bg-green-700 duration-500  px-4 py-2 text-white"
-              }`}
-            >
-              {followed ? "Following" : "Follow"}
-            </h3>
-          </div>
+          <nav className="hidden items-center gap-6 text-sm text-gray-600 md:flex dark:text-gray-300">
+            <Link href="/">
+              <span className="hover:text-black dark:hover:text-white">{t("nav.home")}</span>
+            </Link>
+            <Link href="/following">
+              <span className="hover:text-black dark:hover:text-white">
+                {t("nav.following")}
+              </span>
+            </Link>
+            <Link href="/reading-list">
+              <span className="hover:text-black dark:hover:text-white">
+                {t("nav.readingList")}
+              </span>
+            </Link>
+            <Link href="/write">
+              <span className="hover:text-black dark:hover:text-white">{t("nav.write")}</span>
+            </Link>
+          </nav>
         </div>
-        <div className="flex   items-center  space-x-5 text-green-600 ">
+
+        <div className="flex items-center gap-2 text-green-600 sm:gap-4">
+          <form
+            onSubmit={submitSearch}
+            className="hidden items-center gap-2 rounded-full bg-gray-100 px-3 py-2 lg:flex dark:bg-gray-800"
+          >
+            <FiSearch className="h-4 w-4 text-gray-500" />
+            <input
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+              placeholder={t("nav.searchPlaceholder")}
+              aria-label={t("nav.searchPlaceholder")}
+              className="w-36 bg-transparent text-sm text-gray-800 outline-none placeholder:text-gray-500 xl:w-52 dark:text-gray-100"
+            />
+          </form>
+          <Link href="/search">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-gray-100 lg:hidden dark:hover:bg-gray-800">
+              <FiSearch className="h-5 w-5" />
+            </span>
+          </Link>
+          <select
+            value={locale}
+            onChange={(event) => setLocale(event.target.value as typeof locale)}
+            aria-label={t("nav.language")}
+            className="h-9 cursor-pointer rounded-full border border-gray-200 bg-transparent px-2 text-xs text-gray-700 outline-none hover:border-gray-400 dark:border-gray-700 dark:text-gray-200"
+          >
+            {LOCALES.map((item) => (
+              <option key={item.code} value={item.code}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={t("nav.toggleTheme")}
+            className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800"
+          >
+            {theme === "dark" ? (
+              <FiSun className="h-5 w-5" />
+            ) : (
+              <FiMoon className="h-5 w-5" />
+            )}
+          </button>
           {user && (
             <div className="relative">
-              <div
+              <button
+                type="button"
+                aria-label={t("nav.accountMenu")}
                 onClick={() => setusersetting(!usersetting)}
-                className="w-10 h-10 cursor-pointer  rounded-full"
+                className="h-9 w-9 cursor-pointer rounded-full"
               >
                 {user.photoURL ? (
-                  <img src={user.photoURL} className="rounded-full" alt="" />
+                  <img
+                    src={user.photoURL}
+                    className="h-9 w-9 rounded-full object-cover"
+                    alt=""
+                  />
                 ) : (
-                  <div className="bg-green-600  cursor-pointer flex justify-center items-center rounded-full h-10 w-10">
-                    <span className="text-white cursor-pointer uppercase">
-                      {displayName?.slice(0, 2)}
-                    </span>
-                  </div>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-green-600 text-sm text-white">
+                    {displayName?.slice(0, 2)?.toUpperCase() || "ME"}
+                  </span>
                 )}
-              </div>
+              </button>
               <div
                 onClick={() => setusersetting(false)}
-                className={usersetting ? " fixed  inset-0 z-30" : ""}
+                className={usersetting ? "fixed inset-0 z-30" : ""}
               ></div>
               <div
                 className={`${
                   usersetting
-                    ? "bg-gray-200 z-50 translate-x-[0%] opacity-100 duration-300 ease-in-out  w-[20rem] sm:w-[25rem] px-10 py-8 rounded-lg shadow-lg absolute top-20 right-0  "
-                    : "bg-gray-200 z-50  translate-x-[200%] opacity-0 duration-300 ease-in-out   w-[20rem] sm:w-[25rem] px-10 py-8 rounded-lg shadow-lg absolute top-20 right-0  "
+                    ? "absolute right-0 top-12 z-50 w-64 rounded-lg border border-gray-200 bg-white p-4 opacity-100 shadow-xl transition-opacity duration-200 dark:border-gray-700 dark:bg-[#242424]"
+                    : "pointer-events-none absolute right-0 top-12 z-50 w-64 rounded-lg border border-gray-200 bg-white p-4 opacity-0 shadow-xl transition-opacity duration-200 dark:border-gray-700 dark:bg-[#242424]"
                 }`}
               >
-                <h2
-                  onClick={logout}
-                  className="text-gray-800 hover:text-black duration-75 text-md cursor-pointer"
-                >
-                  Sign out
-                </h2>
-                <div className="my-4 border-b-2 border-gray-400" />
-                <div className="flex justify-start space-x-4  items-center">
+                <div className="flex items-center gap-3">
                   {user?.photoURL ? (
                     <img
-                      className="w-10 h-10 rounded-full "
-                      src={user?.photoURL}
+                      className="h-10 w-10 rounded-full object-cover"
+                      src={user.photoURL}
                       alt=""
                     />
                   ) : (
-                    <div className="bg-green-600 cursor-pointer flex justify-center items-center rounded-full h-10 w-10">
-                      <span className="text-white uppercase">
-                        {user.displayName?.slice(0, 2)}
-                      </span>
-                    </div>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-green-600 text-sm text-white">
+                      {displayName?.slice(0, 2)?.toUpperCase() || "ME"}
+                    </span>
                   )}
-                  <div className="">
-                    <h2 className="text-gray-900 text-sm capitalize">
-                      {user && displayName}
-                    </h2>
-                    <h3 className="text-gray-600 text-sm ">
-                      @{user && user.email?.split("@")[0]}
-                    </h3>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium capitalize text-gray-900 dark:text-gray-100">
+                      {displayName || t("common.reader")}
+                    </p>
+                    <p className="truncate text-xs text-gray-500 dark:text-gray-400">
+                      @{user.email?.split("@")[0]}
+                    </p>
                   </div>
                 </div>
+                <div className="my-3 border-b border-gray-200 dark:border-gray-700" />
+                <Link href="/me">
+                  <span
+                    onClick={() => setusersetting(false)}
+                    className="block rounded px-2 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800"
+                  >
+                    {profile.role === "writer" ? c("dashboard") : c("account")}
+                  </span>
+                </Link>
+                <Link href="/membership">
+                  <span
+                    onClick={() => setusersetting(false)}
+                    className="block rounded px-2 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800"
+                  >
+                    {c("membership")}
+                  </span>
+                </Link>
+                <Link href="/profile">
+                  <span
+                    onClick={() => setusersetting(false)}
+                    className="block rounded px-2 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800"
+                  >
+                    {t("nav.profile")}
+                  </span>
+                </Link>
+                <Link href="/reading-list">
+                  <span
+                    onClick={() => setusersetting(false)}
+                    className="block rounded px-2 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800"
+                  >
+                    {t("nav.readingList")} ({savedCount})
+                  </span>
+                </Link>
+                <Link href="/notifications">
+                  <span
+                    onClick={() => setusersetting(false)}
+                    className="block rounded px-2 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800"
+                  >
+                    {t("nav.notifications")}
+                  </span>
+                </Link>
+                <Link href="/following">
+                  <span
+                    onClick={() => setusersetting(false)}
+                    className="block rounded px-2 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800"
+                  >
+                    {t("nav.following")}
+                  </span>
+                </Link>
+                <Link href="/write">
+                  <span
+                    onClick={() => setusersetting(false)}
+                    className="block rounded px-2 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800"
+                  >
+                    {t("nav.writeStory")}
+                  </span>
+                </Link>
+                <div className="my-3 border-b border-gray-200 dark:border-gray-700" />
+                <button
+                  type="button"
+                  onClick={logout}
+                  className="block w-full rounded px-2 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800"
+                >
+                  {t("nav.signOut")}
+                </button>
               </div>
             </div>
           )}
 
           {!user && (
-            <div className="flex justify-center items-center space-x-5">
-              <h3
-                className="cursor-pointer"
-                onClick={() => {
-                  setsignup(true);
-                  setsign(1);
-                }}
-              >
-                Sign In
-              </h3>
-              <h3
-                onClick={() => setsignup(true)}
-                className="border px-4 py-1 cursor-pointer hover:bg-green-600 hover:text-white duration-200 rounded-full border-green-600"
-              >
-                Get Started
-              </h3>
+            <div className="flex items-center gap-3 sm:gap-5">
+              <Link href="/signin">
+                <span className="text-sm text-green-600 hover:text-green-700">
+                  {t("nav.signIn")}
+                </span>
+              </Link>
+              <Link href="/signup">
+                <span className="rounded-full border border-green-600 px-4 py-1.5 text-sm text-green-600 duration-200 hover:bg-green-600 hover:text-white">
+                  {t("nav.getStarted")}
+                </span>
+              </Link>
             </div>
           )}
         </div>
       </header>
+
+      <nav className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-gray-200 bg-white py-2 sm:hidden dark:border-gray-800 dark:bg-[#191919]">
+        <Link href="/">
+          <span className="flex flex-col items-center gap-1 text-[10px] text-gray-600 dark:text-gray-300">
+            <FiHome className="h-5 w-5" /> {t("nav.home")}
+          </span>
+        </Link>
+        <Link href="/search">
+          <span className="flex flex-col items-center gap-1 text-[10px] text-gray-600 dark:text-gray-300">
+            <FiSearch className="h-5 w-5" /> {t("nav.search")}
+          </span>
+        </Link>
+        <Link href="/write">
+          <span className="flex flex-col items-center gap-1 text-[10px] text-gray-600 dark:text-gray-300">
+            <FiEdit3 className="h-5 w-5" /> {t("nav.write")}
+          </span>
+        </Link>
+        <Link href="/reading-list">
+          <span className="flex flex-col items-center gap-1 text-[10px] text-gray-600 dark:text-gray-300">
+            <FiBookmark className="h-5 w-5" /> {t("nav.readingList")}
+          </span>
+        </Link>
+        {user ? (
+          <Link href="/following">
+            <span className="flex flex-col items-center gap-1 text-[10px] text-gray-600 dark:text-gray-300">
+              <FiUser className="h-5 w-5" /> {t("nav.following")}
+            </span>
+          </Link>
+        ) : (
+          <Link href="/signin">
+            <span className="flex flex-col items-center gap-1 text-[10px] text-gray-600 dark:text-gray-300">
+              <FiUser className="h-5 w-5" /> {t("nav.signIn")}
+            </span>
+          </Link>
+        )}
+      </nav>
       {/* SIGN UP */}
       {(() => {
         if (sign === 0) {
@@ -212,11 +373,9 @@ export function Header() {
                     <div className="px-10  md:-translate-0 absolute w-full m-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
                       <div className="">
                         <div className="capitalize flex-col font-poppins text-2xl  flex justify-center my-10">
-                          <h1 className="py-10">Join Medium.</h1>
+                          <h1 className="py-10">{t("auth.join")}</h1>
                           <h2 className="text-sm max-w-[24rem] m-auto">
-                            Create an account to receive great stories in your
-                            inbox, personalize your homepage, and follow authors
-                            and topics that you love.
+                            {t("auth.joinBody")}
                           </h2>
                         </div>
                         <div>
@@ -225,8 +384,9 @@ export function Header() {
                             className="flex w-fit m-auto  items-center justify-center space-x-4 border-[1px] mb-[13px] px-4 py-2 cursor-pointer  border-gray-600 hover:border-gray-900 rounded-full font-poppins text-sm text-gray-800"
                           >
                             <FcGoogle className="h-[19px] w-[19px]" />
-                            <h2>Sign up with Google</h2>
+                            <h2>{t("auth.signUpGoogle")}</h2>
                           </div>
+                          {googleErrorBlock}
                           <div
                             onClick={() => {
                               setsign(2);
@@ -234,24 +394,22 @@ export function Header() {
                             className="flex w-fit m-auto  items-center justify-center space-x-4 border-[1px] mb-10 px-[21px] py-2 cursor-pointer  border-gray-600 hover:border-gray-900 rounded-full font-poppins text-sm text-gray-800"
                           >
                             <IoMailOutline className="h-[19px] w-[19px] text-black" />
-                            <h2>Sign up with Email </h2>
+                            <h2>{t("auth.signUpEmail")}</h2>
                           </div>
                         </div>
                         <div className="font-poppins mb-16 text-sm flex justify-center">
-                          Already have an account? {"  "}
+                          {t("auth.haveAccount")} {"  "}
                           <span
                             onClick={() => setsign(1)}
                             className="text-green-600 cursor-pointer font-bold ml-2"
                           >
                             {" "}
-                            Sign in
+                            {t("nav.signIn")}
                           </span>
                         </div>
                         <div className="font-poppins  mb-20   text-center text-gray-600 text-xs flex justify-center items-center">
                           <h2>
-                            Click “Sign Up” to agree to Medium’s Terms of
-                            Service and acknowledge that Medium’s Privacy Policy
-                            applies to you.
+                            {t("auth.termsSignUp")}
                           </h2>
                         </div>
                       </div>
@@ -293,7 +451,7 @@ export function Header() {
                     <div className="px-10  md:-translate-0 absolute w-full m-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
                       <div className="">
                         <div className="capitalize  font-poppins text-2xl  flex justify-center py-10">
-                          <h1>Welcome back.</h1>
+                          <h1>{t("auth.welcomeBack")}</h1>
                         </div>
                         <div>
                           <div
@@ -301,8 +459,9 @@ export function Header() {
                             className="flex w-fit m-auto  items-center justify-center space-x-4 border-[1px] mb-[13px] px-4 py-2 cursor-pointer  border-gray-600 hover:border-gray-900 rounded-full font-poppins text-sm text-gray-800"
                           >
                             <FcGoogle />
-                            <h2>Sign in with Google</h2>
+                            <h2>{t("auth.signInGoogle")}</h2>
                           </div>
+                          {googleErrorBlock}
                           <div
                             onClick={() => {
                               setsign(3);
@@ -310,24 +469,22 @@ export function Header() {
                             className="flex w-fit m-auto  items-center justify-center space-x-4 border-[1px] mb-10 px-[21px] py-2 cursor-pointer  border-gray-600 hover:border-gray-900 rounded-full font-poppins text-sm text-gray-800"
                           >
                             <IoMailOutline className="h-[19px] w-[19px] text-black" />
-                            <h2>Sign in with Email </h2>
+                            <h2>{t("auth.signInEmail")}</h2>
                           </div>
                         </div>
                         <div className="font-poppins mb-16 text-sm flex justify-center">
-                          No account?
+                          {t("auth.noAccount")}
                           <span
                             onClick={() => setsign(0)}
                             className="text-green-600 cursor-pointer font-bold ml-2"
                           >
                             {" "}
-                            Create one
+                            {t("auth.createOne")}
                           </span>
                         </div>
                         <div className="font-poppins  mb-20   text-center text-gray-600 text-xs flex justify-center items-center">
                           <h2>
-                            Click “Sign In” to agree to Medium’s Terms of
-                            Service and acknowledge that Medium’s Privacy Policy
-                            applies to you.
+                            {t("auth.termsSignIn")}
                           </h2>
                         </div>
                       </div>
@@ -369,9 +526,9 @@ export function Header() {
                     <div className="px-10  md:-translate-0 absolute w-full m-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
                       <div className="">
                         <div className="capitalize flex flex-col  font-poppins text-2xl  space-y-2 justify-center py-10">
-                          <h1>Sign up with email</h1>
+                          <h1>{t("auth.signUpEmailTitle")}</h1>
                           <h2 className="capitalize  font-poppins text-sm  ">
-                            Enter your email address to create an account.
+                            {t("auth.signUpEmailBody")}
                           </h2>
                         </div>
                         <form
@@ -382,7 +539,7 @@ export function Header() {
                             className="text-gray-900 text-sm"
                             htmlFor="email"
                           >
-                            Your Email
+                            {t("auth.yourEmail")}
                           </label>
                           <input
                             id="email"
@@ -399,7 +556,7 @@ export function Header() {
                             className="text-gray-900 text-sm mt-4"
                             htmlFor="password"
                           >
-                            Your password
+                            {t("auth.yourPassword")}
                           </label>
                           <input
                             onChange={(e) => {
@@ -415,13 +572,13 @@ export function Header() {
                           <input
                             className="px-8 mt-4 w-[70%] m-auto py-2 bg-gray-900 cursor-pointer hover:bg-black duration-100 rounded-full text-white"
                             type="submit"
-                            value={successlogin ? "Successed" : "Continue"}
+                            value={successlogin ? t("auth.success") : t("auth.continue")}
                           />
                           {messageerr && (
                             <div className="mt-4 flex justify-start space-x-[8px] items-center">
                               <BiErrorAlt className="text-red-500 h-6" />
                               <h2 className="text-red-500">
-                                Invalid mail or password
+                                {t("auth.invalidCreds")}
                               </h2>
                             </div>
                           )}
@@ -429,14 +586,14 @@ export function Header() {
                             <div className="mt-4 flex justify-start space-x-[8px] items-center">
                               <BiErrorAlt className="text-red-500 h-6" />
                               <h2 className="text-red-500">
-                                Email already in use
+                                {t("auth.emailInUse")}
                               </h2>
                             </div>
                           )}
                           {messageerr2 && (
                             <div className="mt-4 flex justify-start space-x-[8px] items-center">
                               <BiErrorAlt className="text-red-500 h-6" />
-                              <h2 className="text-red-500">Weak Password</h2>
+                              <h2 className="text-red-500">{t("auth.weakPassword")}</h2>
                             </div>
                           )}
                         </form>
@@ -448,7 +605,7 @@ export function Header() {
                           <BsChevronLeft className="text-green-600 h-4 w-4" />
                           <span className="text-green-600 cursor-pointer  ml-2">
                             {" "}
-                            All sign up options
+                            {t("auth.allSignUpOptions")}
                           </span>
                         </div>
                       </div>
@@ -490,10 +647,9 @@ export function Header() {
                     <div className="px-10 mt-6   md:-translate-0 absolute w-full m-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
                       <div className="">
                         <div className="capitalize flex flex-col  font-poppins text-2xl  space-y-2 justify-center py-10">
-                          <h1>Sign in with email</h1>
+                          <h1>{t("auth.signInEmailTitle")}</h1>
                           <h2 className="capitalize px-12 font-poppins text-sm  ">
-                            Enter the email address & password associated with
-                            your account, and we’ll send you right to home page.
+                            {t("auth.signInEmailBody")}
                           </h2>
                         </div>
                         <form
@@ -504,7 +660,7 @@ export function Header() {
                             className="text-gray-900 text-sm"
                             htmlFor="email"
                           >
-                            Your Email
+                            {t("auth.yourEmail")}
                           </label>
                           <input
                             id="email"
@@ -521,7 +677,7 @@ export function Header() {
                             className="text-gray-900 text-sm mt-4"
                             htmlFor="password"
                           >
-                            Your password
+                            {t("auth.yourPassword")}
                           </label>
                           <input
                             onChange={(e) => {
@@ -537,13 +693,13 @@ export function Header() {
                           <input
                             className="px-8 mt-8 w-[70%] m-auto py-2 bg-gray-900 cursor-pointer hover:bg-black duration-100 rounded-full text-white"
                             type="submit"
-                            value="Continue"
+                            value={t("auth.continue")}
                           />
                           {messageerr && (
                             <div className="mt-4 flex justify-start space-x-[8px] items-center">
                               <BiErrorAlt className="text-red-500 h-6" />
                               <h2 className="text-red-500">
-                                Invalid mail or password
+                                {t("auth.invalidCreds")}
                               </h2>
                             </div>
                           )}
@@ -551,14 +707,14 @@ export function Header() {
                             <div className="mt-4 flex justify-start space-x-[8px] items-center">
                               <BiErrorAlt className="text-red-500 h-6" />
                               <h2 className="text-red-500">
-                                Email already in use
+                                {t("auth.emailInUse")}
                               </h2>
                             </div>
                           )}
                           {messageerr2 && (
                             <div className="mt-4 flex justify-start space-x-[8px] items-center">
                               <BiErrorAlt className="text-red-500 h-6" />
-                              <h2 className="text-red-500">Weak Password</h2>
+                              <h2 className="text-red-500">{t("auth.weakPassword")}</h2>
                             </div>
                           )}
                         </form>
@@ -570,7 +726,7 @@ export function Header() {
                           <BsChevronLeft className="text-green-600 h-4 w-4" />
                           <span className="text-green-600 cursor-pointer  ml-2">
                             {" "}
-                            All sign up options
+                            {t("auth.allSignUpOptions")}
                           </span>
                         </div>
                       </div>
