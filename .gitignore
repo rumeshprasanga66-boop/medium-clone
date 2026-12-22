@@ -33,3 +33,6 @@ yarn-error.log*
 .env
 # TypeScript incremental build
 *.tsbuildinfo
+/dist/
+.vinext/
+.cloudflare/

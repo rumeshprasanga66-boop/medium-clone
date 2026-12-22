@@ -370,7 +370,8 @@ function Post({ post, posts }: Props) {
     }
 
     // Fall back to default handling
-    return BlockContent.defaultSerializers.types.block(props);
+    const defaultBlock = BlockContent.defaultSerializers?.types?.block;
+    return defaultBlock ? defaultBlock(props) : <p>{props.children}</p>;
   };
 
   // hide comment x like at specific height
@@ -790,6 +791,7 @@ function Post({ post, posts }: Props) {
               dataset={process.env.NEXT_PUBLIC_SANITY_DATASET!}
               projectId={process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!}
               content={displayBody || []}
+              imageOptions={{}}
               serializers={{
                 types: {
                   block: BlockRenderer,
@@ -1158,6 +1160,8 @@ function Post({ post, posts }: Props) {
                 dataset={process.env.NEXT_PUBLIC_SANITY_DATASET!}
                 projectId={process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!}
                 blocks={displayBio}
+                imageOptions={{}}
+                serializers={{}}
               />
             </div>
             <div className="w-full">
@@ -1178,6 +1182,8 @@ function Post({ post, posts }: Props) {
                         dataset={process.env.NEXT_PUBLIC_SANITY_DATASET!}
                         projectId={process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!}
                         blocks={displayBody.slice(0, 2)}
+                        imageOptions={{}}
+                        serializers={{}}
                       />
                     </div>
                   </div>
@@ -1234,6 +1240,7 @@ function Post({ post, posts }: Props) {
                               process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!
                             }
                             content={displayBody.slice(0, 2) || []}
+                            imageOptions={{}}
                             serializers={{
                               types: {
                                 code: CodeRenderer,
@@ -1365,6 +1372,8 @@ function Post({ post, posts }: Props) {
                   dataset={process.env.NEXT_PUBLIC_SANITY_DATASET!}
                   projectId={process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!}
                   blocks={displayBio}
+                  imageOptions={{}}
+                  serializers={{}}
                 />
               </h2>
               <div className="py-4 flex items-center space-x-4">

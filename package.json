@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy",
+    "deploy:response-store": "cf deploy --prebuilt --mode production --worker medium-clone-response-store"
   },
   "dependencies": {
     "@emotion/react": "^11.9.0",
@@ -34,9 +39,9 @@
     "next": "^12.1.5",
     "next-sanity": "^0.5.2",
     "next-sanity-image": "^3.2.1",
-    "react": "^18.0.0",
+    "react": "^19.3.1",
     "react-copy-to-clipboard": "^5.1.0",
-    "react-dom": "^18.0.0",
+    "react-dom": "^19.3.1",
     "react-hide-on-scroll": "^1.1.4",
     "react-hook-form": "^7.29.0",
     "react-icons": "^4.3.1",
@@ -47,7 +52,10 @@
     "react-tippy": "^1.4.0",
     "sveltejs-tippy": "^3.0.0",
     "sveltip": "^0.0.1",
-    "use-async-effect": "^2.2.5"
+    "use-async-effect": "^2.2.5",
+    "vinext": "latest",
+    "@vinext/cloudflare": "latest",
+    "@cloudflare/workers-response-store": "latest"
   },
   "devDependencies": {
     "@fouita/tooltip": "^0.0.1",
@@ -61,11 +69,17 @@
     "postcss": "^8.4.12",
     "svelte-popperjs": "^1.2.9",
     "tailwindcss": "^3.0.24",
-    "typescript": "^4.6.3"
+    "typescript": "^4.6.3",
+    "vite": "^8",
+    "@vitejs/plugin-react": "latest",
+    "@cloudflare/vite-plugin": "^2",
+    "cf": "latest",
+    "vite-css-modules": "latest"
   },
   "browser": {
     "fs": false,
     "path": false,
     "os": false
-  }
+  },
+  "type": "module"
 }

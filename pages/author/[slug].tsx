@@ -55,6 +55,8 @@ export default function AuthorPage({ author, articles }: Props) {
                   blocks={displayBio}
                   dataset={process.env.NEXT_PUBLIC_SANITY_DATASET!}
                   projectId={process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!}
+                  imageOptions={{}}
+                  serializers={{}}
                 />
               ) : (
                 <p>{t("author.writer")}</p>

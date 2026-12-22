@@ -34,6 +34,15 @@ Next.js 12 (pages router) + TypeScript + Tailwind + Sanity + Firebase Auth.
 - Comments fall back to local storage when the Sanity write token is unavailable.
 - Firebase Google sign-in requires the runtime host to be authorized in the Firebase console. The preview host is not in `authorizedDomains`, so the popup fails with `auth/unauthorized-domain`; `lib/authErrors.ts` maps auth codes and `components/GoogleDomainNotice.tsx` shows the exact host plus a Firebase console link. Google sign-in works on `localhost` because that domain is already authorized.
 
+## Cloudflare Workers deployment
+
+- Branch: `cloudflare-workers`. The Worker is live at `https://medium-clone.rumeshprasanga66.workers.dev` (account `Rumeshprasanga66@gmail.com's Account`).
+- Build/deploy: `npm run deploy:response-store` once, then `npm run build:vinext && npm run deploy:vinext`. Set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` first.
+- `worker-entry.ts` wraps `vinext/server/fetch-handler` and makes `setInterval` non-fatal in the Workers runtime.
+- Cloudflare requires React 19 (`vinext` peer dependency). `next build` on Next 12 fails with React 19, so keep this branch separate from `main` (React 18). Use `main` for local `next dev`.
+- `@sanity/block-content-to-react` relies on React `defaultProps`, which React 19 removed. Every `<BlockContent>` must pass `serializers={{}}` and `imageOptions={{}}` explicitly.
+- Firebase Auth still needs the Worker hostname (and any custom domain) added under Authentication → Settings → Authorized domains.
+
 ## Internationalization
 
 - `lib/i18n.tsx` — `I18nProvider`, `useI18n()`, `LOCALES` (English, Sinhala, Tamil, Romanian) and the main `t()` key map. Locale persists in `medium.locale`; the provider also sets `<html lang>`.
