@@ -34,6 +34,11 @@ Next.js 12 (pages router) + TypeScript + Tailwind + Sanity + Firebase Auth.
 - Comments fall back to local storage when the Sanity write token is unavailable.
 - Firebase Google sign-in requires the runtime host to be authorized in the Firebase console. The preview host is not in `authorizedDomains`, so the popup fails with `auth/unauthorized-domain`; `lib/authErrors.ts` maps auth codes and `components/GoogleDomainNotice.tsx` shows the exact host plus a Firebase console link. Google sign-in works on `localhost` because that domain is already authorized.
 
+## Real Medium stories
+
+- `lib/mediumArticles.ts` is a curated snapshot of real Medium stories. They use `source: "medium"` and keep the canonical Medium URL in `externalUrl`.
+- `PostCard` labels them "Medium" and opens the original story in a new tab. They are not copied into Sanity, so the site only shows the title, excerpt, image, author and link.
+- Refresh the snapshot from Medium tag RSS feeds (`nextjs`, `react`, `javascript`, `typescript`, `css`, `nodejs`, `web-development`, `programming`, `performance`, `software-development`) and keep attribution and canonical URLs.
 ## Internationalization
 
 - `lib/i18n.tsx` — `I18nProvider`, `useI18n()`, `LOCALES` (English, Sinhala, Tamil, Romanian) and the main `t()` key map. Locale persists in `medium.locale`; the provider also sets `<html lang>`.

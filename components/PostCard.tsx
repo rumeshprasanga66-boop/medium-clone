@@ -1,9 +1,16 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { FaHandPaper } from "react-icons/fa";
+import { FiExternalLink } from "react-icons/fi";
 import { BiBookmark } from "react-icons/bi";
 import { BsBookmarkFill } from "react-icons/bs";
-import { Article, articleHref, formatDate, tagSlug } from "../lib/posts";
+import {
+  Article,
+  articleHref,
+  formatDate,
+  isExternalArticle,
+  tagSlug,
+} from "../lib/posts";
 import { useBookmarks, useClaps } from "../lib/store";
 import { useI18n } from "../lib/i18n";
 import { useTranslatedText } from "../lib/translate";
@@ -21,10 +28,27 @@ export default function PostCard({ article, showImage = true }: Props) {
   const { claps, clap } = useClaps(article._id);
   const saved = has(article._id);
   const href = articleHref(article);
+  const external = isExternalArticle(article);
+
+  const openArticle = () => {
+    if (external) {
+      window.open(href, "_blank", "noopener,noreferrer");
+      return;
+    }
+    router.push(href);
+  };
 
   return (
     <article
-      onClick={() => router.push(href)}
+      onClick={openArticle}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openArticle();
+        }
+      }}
+      role="link"
+      tabIndex={0}
       className="group cursor-pointer border-b border-gray-200 py-7 dark:border-gray-800"
     >
       <div className="flex flex-col-reverse gap-5 sm:flex-row sm:gap-8">
@@ -52,6 +76,12 @@ export default function PostCard({ article, showImage = true }: Props) {
                 {t("common.local")}
               </span>
             )}
+            {external && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-gray-900 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white dark:bg-gray-100 dark:text-gray-900">
+                Medium
+                <FiExternalLink className="h-2.5 w-2.5" />
+              </span>
+            )}
           </div>
 
           <h2 className="mt-2 text-xl font-bold leading-snug text-gray-900 group-hover:text-black sm:text-2xl dark:text-gray-100">
@@ -67,7 +97,16 @@ export default function PostCard({ article, showImage = true }: Props) {
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
               <span>{formatDate(article.createdAt, locale)}</span>
               <span aria-hidden>·</span>
-              <span>{t("common.minRead", { count: article.readingTime })}</span>
+              {external ? (
+                <span className="inline-flex items-center gap-1 font-medium text-gray-700 dark:text-gray-300">
+                  Read on Medium
+                  <FiExternalLink className="h-3 w-3" />
+                </span>
+              ) : (
+                <span>
+                  {t("common.minRead", { count: article.readingTime })}
+                </span>
+              )}
               {article.tags.slice(0, 2).map((tag) => (
                 <Link key={tag} href={`/tag/${tagSlug(tag)}`}>
                   <span
