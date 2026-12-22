@@ -1,4 +1,5 @@
 import { sanityClient, urlFor } from "../sanity";
+import { MEDIUM_ARTICLES } from "./mediumArticles";
 
 export interface ArticleAuthor {
   name: string;
@@ -19,7 +20,8 @@ export interface Article {
   createdAt: string;
   readingTime: number;
   searchText: string;
-  source: "sanity" | "local";
+  source: "sanity" | "local" | "medium";
+  externalUrl?: string;
 }
 
 export interface Draft {
@@ -192,8 +194,17 @@ export function draftToArticle(draft: Draft): Article {
 }
 
 export async function fetchArticles(): Promise<Article[]> {
-  const posts = await sanityClient.fetch(ARTICLE_QUERY);
-  return (posts || []).map(toArticle);
+  let sanityArticles: Article[] = [];
+  try {
+    const posts = await sanityClient.fetch(ARTICLE_QUERY);
+    sanityArticles = (posts || []).map(toArticle);
+  } catch (error) {
+    console.error("Failed to load Sanity articles", error);
+  }
+  return [...sanityArticles, ...MEDIUM_ARTICLES].sort(
+    (a, b) =>
+      new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
 }
 
 export async function fetchAuthors(): Promise<
@@ -219,9 +230,14 @@ export function uniqueTags(articles: Article[]): string[] {
 }
 
 export function articleHref(article: Article): string {
+  if (article.source === "medium") return article.externalUrl || "#";
   return article.source === "local"
     ? `/draft/${article.slug}`
     : `/post/${article.slug}`;
+}
+
+export function isExternalArticle(article: Article): boolean {
+  return article.source === "medium";
 }
 
 export function articleSearchText(article: Article): string {

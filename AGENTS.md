@@ -43,6 +43,12 @@ Next.js 12 (pages router) + TypeScript + Tailwind + Sanity + Firebase Auth.
 - `@sanity/block-content-to-react` relies on React `defaultProps`, which React 19 removed. Every `<BlockContent>` must pass `serializers={{}}` and `imageOptions={{}}` explicitly.
 - Firebase Auth still needs the Worker hostname (and any custom domain) added under Authentication → Settings → Authorized domains.
 
+## Real Medium stories
+
+- `lib/mediumArticles.ts` is a curated snapshot of real Medium stories. They use `source: "medium"` and keep the canonical Medium URL in `externalUrl`.
+- `PostCard` labels them "Medium" and opens the original story in a new tab. They are not copied into Sanity, so the site only shows the title, excerpt, image, author and link.
+- Refresh the snapshot from Medium tag RSS feeds (`nextjs`, `react`, `javascript`, `typescript`, `css`, `nodejs`, `web-development`, `programming`, `performance`, `software-development`) and keep attribution and canonical URLs.
+
 ## Internationalization
 
 - `lib/i18n.tsx` — `I18nProvider`, `useI18n()`, `LOCALES` (English, Sinhala, Tamil, Romanian) and the main `t()` key map. Locale persists in `medium.locale`; the provider also sets `<html lang>`.
