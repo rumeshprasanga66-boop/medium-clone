@@ -36,7 +36,7 @@ Next.js 12 (pages router) + TypeScript + Tailwind + Sanity + Firebase Auth.
 
 ## Cloudflare Workers deployment
 
-- Branch: `cloudflare-workers`. The Worker is live at `https://medium-clone.rumeshprasanga66.workers.dev` (account `Rumeshprasanga66@gmail.com's Account`).
+- Branch: `cloudflare-workers`. The Worker is live at `https://medium-clone.rumeshprasanga66.workers.dev` and `https://medium.ideawrot.online` (account `Rumeshprasanga66@gmail.com's Account`).
 - Build/deploy: `npm run deploy:response-store` once, then `npm run build:vinext && npm run deploy:vinext`. Set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` first.
 - `worker-entry.ts` wraps `vinext/server/fetch-handler` and makes `setInterval` non-fatal in the Workers runtime.
 - Cloudflare requires React 19 (`vinext` peer dependency). `next build` on Next 12 fails with React 19, so keep this branch separate from `main` (React 18). Use `main` for local `next dev`.
