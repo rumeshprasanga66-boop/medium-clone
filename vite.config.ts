@@ -1,8 +1,6 @@
 import { defineConfig } from "vite";
 import vinext from "vinext";
 import { cloudflare } from "@cloudflare/vite-plugin";
-import { responseStoreServiceBinding } from "./cloudflare.config";
-import { responseStoreAdapter } from "@vinext/cloudflare/cache/response-store-adapter";
 import { createHash } from "node:crypto";
 import { patchCssModules } from "vite-css-modules";
 import path from "node:path";
@@ -10,10 +8,8 @@ import path from "node:path";
 export default defineConfig({
   plugins: [
     patchCssModules({ exportMode: "default" }),
-    vinext({
-      cache: responseStoreAdapter(),
-    }),
-    cloudflare({ auxiliaryWorkers: [{ config: responseStoreServiceBinding }] }),
+    vinext(),
+    cloudflare(),
   ],
   css: {
     modules: {
