@@ -7,10 +7,16 @@ globalThis.setInterval = ((...args: Parameters<typeof setInterval>) => {
   }
 }) as typeof setInterval;
 
-const handler = (await import("vinext/server/fetch-handler")).default;
+// Firebase's compat initializer throws during startup profiling (no projectId in the
+// validation environment); defer app imports until an actual request arrives.
+let cachedHandler: { fetch: (r: Request, e: unknown, c: unknown) => Promise<Response> } | null = null;
 
 export default {
-  fetch(request: Request, env: unknown, ctx: unknown) {
-    return (handler as { fetch: (r: Request, e: unknown, c: unknown) => Promise<Response> }).fetch(request, env, ctx);
+  async fetch(request: Request, env: unknown, ctx: unknown) {
+    if (!cachedHandler) {
+      const mod = await import("vinext/server/fetch-handler");
+      cachedHandler = mod.default as { fetch: (r: Request, e: unknown, c: unknown) => Promise<Response> };
+    }
+    return cachedHandler.fetch(request, env, ctx);
   },
 };
