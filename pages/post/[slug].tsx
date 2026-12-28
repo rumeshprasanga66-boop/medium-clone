@@ -407,11 +407,7 @@ function Post({ post, posts }: Props) {
         <div className="fixed justify-between  h-full px-6 py-12  col-span-1 flex flex-col ">
           <div className="flex cursor-pointer ">
             <Link passHref href="/">
-              <img
-                className="h-14"
-                src="https://cdn3.iconfinder.com/data/icons/social-media-black-white-2/1151/Medium_logo_-_black-512.png"
-                alt=""
-              />
+              <span className="h-14 font-bold">Mediam.lk</span>
             </Link>
           </div>
           <div className="flex  flex-col justify-end items-end space-y-8 ">
@@ -1196,7 +1192,7 @@ function Post({ post, posts }: Props) {
               </Link>
               {/* post */}
 
-              {/* write on medium */}
+              {/* write on Mediam.lk */}
               <div className="border-b-[1px] border-gray-200 my-10 " />
               <div className="flex justify-center items-center space-x-4">
                 <h1>{t("post.shareIdeas")}</h1>
@@ -1206,7 +1202,7 @@ function Post({ post, posts }: Props) {
                   </span>
                 </Link>
               </div>
-              {/* write on medium */}
+              {/* write on Mediam.lk */}
 
               {/* posts on map */}
               <div className="border-b-[1px] border-gray-200 my-10 " />

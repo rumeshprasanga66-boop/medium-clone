@@ -131,7 +131,7 @@ export default function DashboardPage() {
     return (
       <div className="min-h-screen bg-white pb-20 font-poppins dark:bg-[#191919]">
         <Head>
-          <title>{isWriter ? c("dashboard") : c("account")} | Medium</title>
+          <title>{isWriter ? c("dashboard") : c("account")} | Mediam.lk</title>
         </Head>
         <Header />
         <div className="wrapper max-w-3xl px-4 pt-[110px] sm:px-6">
@@ -184,7 +184,7 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-[#f7f7f5] pb-20 font-poppins dark:bg-[#191919]">
       <Head>
-        <title>{isWriter ? c("dashboard") : c("account")} | Medium</title>
+        <title>{isWriter ? c("dashboard") : c("account")} | Mediam.lk</title>
       </Head>
       <Header />
 

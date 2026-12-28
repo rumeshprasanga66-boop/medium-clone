@@ -90,18 +90,7 @@ export function Header() {
       <header className="wrapper flex h-[74px] items-center justify-between px-4 font-poppins sm:px-6">
         <div className="flex items-center gap-7">
           <Link passHref href="/">
-            <img
-              src="https://miro.medium.com/max/8978/1*s986xIGqhfsN8U--09_AdA.png"
-              alt="Medium"
-              className="hidden h-9 cursor-pointer sm:block"
-            />
-          </Link>
-          <Link passHref href="/">
-            <img
-              src="https://cdn3.iconfinder.com/data/icons/social-media-black-white-2/1151/Medium_logo_-_black-512.png"
-              alt="Medium"
-              className="h-11 cursor-pointer sm:hidden"
-            />
+            <span className="font-bold">Mediam.lk</span>
           </Link>
           <nav className="hidden items-center gap-6 text-sm text-gray-600 md:flex dark:text-gray-300">
             <Link href="/">

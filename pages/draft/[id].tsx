@@ -168,7 +168,7 @@ export default function DraftPage() {
   return (
     <div className="min-h-screen bg-white pb-20 font-poppins dark:bg-[#191919]">
       <Head>
-        <title>{draft.title} | Medium</title>
+        <title>{draft.title} | Mediam.lk</title>
       </Head>
       <ReadingProgress />
       <Header />

@@ -94,7 +94,7 @@ export default function Write() {
   return (
     <div className="min-h-screen bg-white pb-20 font-poppins dark:bg-[#191919]">
       <Head>
-        <title>{editingId ? t("write.editStory") : t("common.newStory")} | Medium</title>
+        <title>{editingId ? t("write.editStory") : t("common.newStory")} | Mediam.lk</title>
       </Head>
       <Header />
       <div className="wrapper max-w-5xl px-4 pt-[98px] sm:px-6">

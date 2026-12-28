@@ -34,11 +34,7 @@ export function SignupCo() {
       <div className="flex justify-center items-center p-4">
         {" "}
         <Link passHref href="/">
-          <img
-            className="w-44 object-contain cursor-pointer"
-            src="https://miro.medium.com/max/8978/1*s986xIGqhfsN8U--09_AdA.png"
-            alt=""
-          />
+          <span className="w-44 font-bold cursor-pointer">Mediam.lk</span>
         </Link>
       </div>
       <div className="font-poppins mt-20 space-y-4">

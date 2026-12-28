@@ -25,7 +25,7 @@ const en = {
   "nav.readingList": "Reading list",
   "nav.write": "Write",
   "nav.search": "Search",
-  "nav.searchPlaceholder": "Search Medium",
+  "nav.searchPlaceholder": "Search Mediam.lk",
   "nav.signIn": "Sign In",
   "nav.signOut": "Sign out",
   "nav.getStarted": "Get Started",
@@ -52,8 +52,8 @@ const en = {
   "common.minRead": "{count} min read",
   "common.follow": "Follow",
   "common.following": "Following",
-  "common.backToMedium": "Back to Medium",
-  "common.reader": "Medium reader",
+  "common.backToMedium": "Back to Mediam.lk",
+  "common.reader": "Mediam.lk reader",
   "common.local": "Local",
   "common.saveToReadingList": "Save to reading list",
   "common.removeFromReadingList": "Remove from reading list",
@@ -80,7 +80,7 @@ const en = {
   "home.search": "Search",
   "home.readingList": "Reading list",
   "home.metaDescription":
-    "A Medium clone built with Next.js, Tailwind CSS and Sanity.",
+    "A Mediam.lk clone built with Next.js, Tailwind CSS and Sanity.",
 
   "search.title": "Search",
   "search.placeholder": "Search stories, people and topics",
@@ -90,7 +90,7 @@ const en = {
   "search.noPeople": "No people found.",
   "search.noTopics": "No topics found.",
   "search.tryDifferent": "Try a different keyword, author name or topic.",
-  "search.authorOnMedium": "Author on Medium",
+  "search.authorOnMedium": "Author on Mediam.lk",
 
   "reading.countOne": "{count} story saved on this device",
   "reading.countMany": "{count} stories saved on this device",
@@ -105,7 +105,7 @@ const en = {
   "following.emptyTitle": "Follow authors to build your feed",
   "following.emptyBody":
     "Pick a few writers below. Their stories will show up here and in the Following tab on the home page.",
-  "following.authorsTitle": "Authors on Medium",
+  "following.authorsTitle": "Authors on Mediam.lk",
   "following.viewProfile": "View profile and stories",
 
   "write.editStory": "Edit story",
@@ -133,7 +133,7 @@ const en = {
   "draft.saveAria": "Save to reading list",
 
   "author.storiesBy": "Stories by {name}",
-  "author.writer": "Writer on Medium.",
+  "author.writer": "Writer on Mediam.lk.",
   "author.countOne": "{count} story · {minutes} min read",
   "author.countMany": "{count} stories · {minutes} min read",
 
@@ -162,21 +162,21 @@ const en = {
   "profile.untitled": "Untitled story",
   "profile.edit": "Edit",
 
-  "auth.join": "Join Medium.",
+  "auth.join": "Join Mediam.lk.",
   "auth.joinBody":
     "Create an account to receive great stories in your inbox, personalize your homepage, and follow authors and topics that you love.",
   "auth.signUpGoogle": "Sign up with Google",
   "auth.signUpEmail": "Sign up with Email",
   "auth.haveAccount": "Already have an account?",
   "auth.termsSignUp":
-    "Click “Sign Up” to agree to Medium’s Terms of Service and acknowledge that Medium’s Privacy Policy applies to you.",
+    "Click “Sign Up” to agree to Mediam.lk's Terms of Service and acknowledge that Mediam.lk's Privacy Policy applies to you.",
   "auth.welcomeBack": "Welcome back.",
   "auth.signInGoogle": "Sign in with Google",
   "auth.signInEmail": "Sign in with Email",
   "auth.noAccount": "No account?",
   "auth.createOne": "Create one",
   "auth.termsSignIn":
-    "Click “Sign In” to agree to Medium’s Terms of Service and acknowledge that Medium’s Privacy Policy applies to you.",
+    "Click “Sign In” to agree to Mediam.lk's Terms of Service and acknowledge that Mediam.lk's Privacy Policy applies to you.",
   "auth.signUpEmailTitle": "Sign up with email",
   "auth.signUpEmailBody": "Enter your email address to create an account.",
   "auth.yourEmail": "Your Email",
@@ -212,8 +212,8 @@ const en = {
   "post.commentSent": "Your comment has been sent!",
   "post.commentSentLocal": "Saved on this device and shown below.",
   "post.commentSentRemote": "Once it gets approved it will display below!",
-  "post.moreFromMedium": "More From Medium",
-  "post.fromMedium": "From Medium",
+  "post.moreFromMedium": "More From Mediam.lk",
+  "post.fromMedium": "From Mediam.lk",
   "post.searchPlaceholder": "Search..",
   "post.shareIdeas": "Share your ideas with millions of readers.",
   "post.followed": "Followed",
@@ -233,7 +233,7 @@ const en = {
   "post.subscribeHeading": "Get an email whenever {name} publishes.",
   "post.invalidEmail": "Enter a valid email address.",
   "post.subscribeNote":
-    "By signing up, you will create a Medium account if you don’t already have one. Review our Privacy Policy for more information about our privacy practices.",
+    "By signing up, you will create a Mediam.lk account if you don’t already have one. Review our Privacy Policy for more information about our privacy practices.",
   "post.moreFrom": "more from {name}",
 
   "info.help": "Help",
@@ -246,10 +246,10 @@ const en = {
   "info.about": "About",
   "info.knowable": "Knowable",
   "legacy.search": "Search",
-  "legacy.searchPlaceholder": "Search Medium",
+  "legacy.searchPlaceholder": "Search Mediam.lk",
   "legacy.notWorking": "Not working yet",
   "legacy.almostThere": "Almost there!",
-  "legacy.finishAccount": "Finish creating your account for the full Medium experience.",
+  "legacy.finishAccount": "Finish creating your account for the full Mediam.lk experience.",
   "legacy.fullName": "Your full name",
   "legacy.fullNamePlaceholder": "Full Name",
   "legacy.yourEmail": "Your email:",
@@ -264,7 +264,7 @@ const si: Record<MessageKey, string> = {
   "nav.readingList": "කියවීම් ලැයිස්තුව",
   "nav.write": "ලිවීම",
   "nav.search": "සෙවීම",
-  "nav.searchPlaceholder": "Medium සෙවීම",
+  "nav.searchPlaceholder": "Mediam.lk සෙවීම",
   "nav.signIn": "පිවිසීම",
   "nav.signOut": "පිටවීම",
   "nav.getStarted": "ආරම්භ කිරීම",
@@ -291,8 +291,8 @@ const si: Record<MessageKey, string> = {
   "common.minRead": "මිනිත්තු {count}ක කියවීම",
   "common.follow": "පිළිපැදීම",
   "common.following": "පිළිපැදීම",
-  "common.backToMedium": "Medium වෙත ආපසු",
-  "common.reader": "Medium පාඨකයා",
+  "common.backToMedium": "Mediam.lk වෙත ආපසු",
+  "common.reader": "Mediam.lk පාඨකයා",
   "common.local": "දේශීය",
   "common.saveToReadingList": "කියවීම් ලැයිස්තුවට සුරැකීම",
   "common.removeFromReadingList": "කියවීම් ලැයිස්තුවෙන් ඉවත් කිරීම",
@@ -319,7 +319,7 @@ const si: Record<MessageKey, string> = {
   "home.search": "සෙවීම",
   "home.readingList": "කියවීම් ලැයිස්තුව",
   "home.metaDescription":
-    "Next.js, Tailwind CSS සහ Sanity සමඟ නිර්මිත Medium පිටපතක්.",
+    "Next.js, Tailwind CSS සහ Sanity සමඟ නිර්මිත Mediam.lk පිටපතක්.",
 
   "search.title": "සෙවීම",
   "search.placeholder": "කතා, පුද්ගලයින් සහ මාතෘකා සෙවීම",
@@ -329,7 +329,7 @@ const si: Record<MessageKey, string> = {
   "search.noPeople": "පුද්ගලයින් හමු නොවීය.",
   "search.noTopics": "මාතෘකා හමු නොවීය.",
   "search.tryDifferent": "වෙනත් වචනයක්, කතුවරුන්ගේ නමක් හෝ මාතෘකාවක් උත්සාහ කිරීම",
-  "search.authorOnMedium": "Medium හි කතුවරයා",
+  "search.authorOnMedium": "Mediam.lk හි කතුවරයා",
 
   "reading.countOne": "මෙම උපාංගයේ සුරකින ලද කතා {count}ක්",
   "reading.countMany": "මෙම උපාංගයේ සුරකින ලද කතා {count}ක්",
@@ -344,7 +344,7 @@ const si: Record<MessageKey, string> = {
   "following.emptyTitle": "ඔබේ feed එක ගොඩනැගීමට කතුවරුන් පිළිපැදිය යුතුය",
   "following.emptyBody":
     "පහත ලේඛකයින් කිහිප දෙනෙකු තෝරන්න. ඔවුන්ගේ කතා මෙහි සහ මුල් පිටුවේ Following ටැබයේ දිස්වේ.",
-  "following.authorsTitle": "Medium හි කතුවරු",
+  "following.authorsTitle": "Mediam.lk හි කතුවරු",
   "following.viewProfile": "පැතිකඩ සහ කතා නැරඹීම",
 
   "write.editStory": "කතාව සංස්කරණය කිරීම",
@@ -372,7 +372,7 @@ const si: Record<MessageKey, string> = {
   "draft.saveAria": "කියවීම් ලැයිස්තුවට සුරැකීම",
 
   "author.storiesBy": "{name} ගේ කතා",
-  "author.writer": "Medium හි ලේඛකයෙකි.",
+  "author.writer": "Mediam.lk හි ලේඛකයෙකි.",
   "author.countOne": "කතා {count} · මිනිත්තු {minutes}ක කියවීම",
   "author.countMany": "කතා {count} · මිනිත්තු {minutes}ක කියවීම",
 
@@ -401,21 +401,21 @@ const si: Record<MessageKey, string> = {
   "profile.untitled": "ශීර්ෂයක් නොමැති කතාව",
   "profile.edit": "සංස්කරණය",
 
-  "auth.join": "Medium වෙත එක්වීම.",
+  "auth.join": "Mediam.lk වෙත එක්වීම.",
   "auth.joinBody":
     "විශිෂ්ට කතා ඔබේ ඊමේල් එකට ලබා ගැනීමට, මුල් පිටුව පුද්ගලීකරණය කිරීමට සහ ඔබට ආදරණීය කතුවරුන් හා මාතෘකා පිළිපැදීමට ගිණුමක් සාදන්න.",
   "auth.signUpGoogle": "Google සමඟ ලියාපදිංචි වීම",
   "auth.signUpEmail": "ඊමේල් සමඟ ලියාපදිංචි වීම",
   "auth.haveAccount": "දැනටමත් ගිණුමක් තිබේද?",
   "auth.termsSignUp":
-    "“ලියාපදිංචි වන්න” ක්ලික් කිරීමෙන් ඔබ Medium හි සේවා කොන්දේසි වලට එකඟ වන අතර Medium හි රහස්‍යතා ප්‍රතිපත්තිය ඔබට අදාළ වන බව පිළිගනී.",
+    "“ලියාපදිංචි වන්න” ක්ලික් කිරීමෙන් ඔබ Mediam.lk හි සේවා කොන්දේසි වලට එකඟ වන අතර Mediam.lk හි රහස්‍යතා ප්‍රතිපත්තිය ඔබට අදාළ වන බව පිළිගනී.",
   "auth.welcomeBack": "නැවත සාදරයෙන් පිළිගනිමු.",
   "auth.signInGoogle": "Google සමඟ පිවිසීම",
   "auth.signInEmail": "ඊමේල් සමඟ පිවිසීම",
   "auth.noAccount": "ගිණුමක් නැද්ද?",
   "auth.createOne": "ගිණුමක් සෑදීම",
   "auth.termsSignIn":
-    "“පිවිසෙන්න” ක්ලික් කිරීමෙන් ඔබ Medium හි සේවා කොන්දේසි වලට එකඟ වන අතර Medium හි රහස්‍යතා ප්‍රතිපත්තිය ඔබට අදාළ වන බව පිළිගනී.",
+    "“පිවිසෙන්න” ක්ලික් කිරීමෙන් ඔබ Mediam.lk හි සේවා කොන්දේසි වලට එකඟ වන අතර Mediam.lk හි රහස්‍යතා ප්‍රතිපත්තිය ඔබට අදාළ වන බව පිළිගනී.",
   "auth.signUpEmailTitle": "ඊමේල් සමඟ ලියාපදිංචි වීම",
   "auth.signUpEmailBody": "ගිණුමක් සෑදීමට ඔබේ ඊමේල් ලිපිනය ඇතුළත් කරන්න.",
   "auth.yourEmail": "ඔබේ ඊමේල්",
@@ -451,8 +451,8 @@ const si: Record<MessageKey, string> = {
   "post.commentSent": "ඔබේ අදහස යවා ඇත!",
   "post.commentSentLocal": "මෙම උපාංගයේ සුරකින ලද අතර පහත දිස්වේ.",
   "post.commentSentRemote": "අනුමත වූ පසු එය පහත දිස්වේ!",
-  "post.moreFromMedium": "Medium වෙතින් තවත්",
-  "post.fromMedium": "Medium වෙතින්",
+  "post.moreFromMedium": "Mediam.lk වෙතින් තවත්",
+  "post.fromMedium": "Mediam.lk වෙතින්",
   "post.searchPlaceholder": "සෙවීම...",
   "post.shareIdeas": "ඔබේ අදහස් මිලියන ගණනක් පාඨකයින් සමඟ බෙදාගැනීම.",
   "post.followed": "පිළිපැදීම",
@@ -472,7 +472,7 @@ const si: Record<MessageKey, string> = {
   "post.subscribeHeading": "{name} ප්‍රකාශ කරන සෑම විටම ඊමේල් එකක් ලබා ගැනීම.",
   "post.invalidEmail": "වලංගු ඊමේල් ලිපිනයක් ඇතුළත් කරන්න.",
   "post.subscribeNote":
-    "ලියාපදිංචි වීමෙන් ඔබට දැනටමත් ගිණුමක් නොමැති නම් Medium ගිණුමක් සාදනු ඇත. අපගේ රහස්‍යතා පිළිවෙත් පිළිබඳ තොරතුරු සඳහා අපගේ රහස්‍යතා ප්‍රතිපත්තිය බලන්න.",
+    "ලියාපදිංචි වීමෙන් ඔබට දැනටමත් ගිණුමක් නොමැති නම් Mediam.lk ගිණුමක් සාදනු ඇත. අපගේ රහස්‍යතා පිළිවෙත් පිළිබඳ තොරතුරු සඳහා අපගේ රහස්‍යතා ප්‍රතිපත්තිය බලන්න.",
   "post.moreFrom": "{name} ගෙන් තවත්",
 
   "info.help": "උදව්",
@@ -485,10 +485,10 @@ const si: Record<MessageKey, string> = {
   "info.about": "පිළිබඳව",
   "info.knowable": "දැනගත හැකි",
   "legacy.search": "සෙවීම",
-  "legacy.searchPlaceholder": "Medium සෙවීම",
+  "legacy.searchPlaceholder": "Mediam.lk සෙවීම",
   "legacy.notWorking": "තවමත් ක්‍රියා නොකරයි",
   "legacy.almostThere": "ආසන්නයි!",
-  "legacy.finishAccount": "සම්පූර්ණ Medium අත්දැකීම සඳහා ඔබේ ගිණුම සෑදීම අවසන් කරන්න.",
+  "legacy.finishAccount": "සම්පූර්ණ Mediam.lk අත්දැකීම සඳහා ඔබේ ගිණුම සෑදීම අවසන් කරන්න.",
   "legacy.fullName": "ඔබේ සම්පූර්ණ නම",
   "legacy.fullNamePlaceholder": "සම්පූර්ණ නම",
   "legacy.yourEmail": "ඔබේ ඊමේල්:",
@@ -501,7 +501,7 @@ const ta: Record<MessageKey, string> = {
   "nav.readingList": "படிப்புப் பட்டியல்",
   "nav.write": "எழுது",
   "nav.search": "தேடு",
-  "nav.searchPlaceholder": "Medium தேடு",
+  "nav.searchPlaceholder": "Mediam.lk தேடு",
   "nav.signIn": "உள்நுழை",
   "nav.signOut": "வெளியேறு",
   "nav.getStarted": "தொடங்கு",
@@ -528,8 +528,8 @@ const ta: Record<MessageKey, string> = {
   "common.minRead": "{count} நிமிட வாசிப்பு",
   "common.follow": "பின்தொடர்",
   "common.following": "பின்தொடர்கிறீர்கள்",
-  "common.backToMedium": "Medium க்குத் திரும்பு",
-  "common.reader": "Medium வாசகர்",
+  "common.backToMedium": "Mediam.lk க்குத் திரும்பு",
+  "common.reader": "Mediam.lk வாசகர்",
   "common.local": "உள்ளூர்",
   "common.saveToReadingList": "படிப்புப் பட்டியலில் சேமி",
   "common.removeFromReadingList": "படிப்புப் பட்டியலிலிருந்து நீக்கு",
@@ -557,7 +557,7 @@ const ta: Record<MessageKey, string> = {
   "home.search": "தேடு",
   "home.readingList": "படிப்புப் பட்டியல்",
   "home.metaDescription":
-    "Next.js, Tailwind CSS மற்றும் Sanity மூலம் உருவாக்கப்பட்ட Medium படி.",
+    "Next.js, Tailwind CSS மற்றும் Sanity மூலம் உருவாக்கப்பட்ட Mediam.lk படி.",
 
   "search.title": "தேடு",
   "search.placeholder": "கதைகள், நபர்கள் மற்றும் தலைப்புகளைத் தேடுங்கள்",
@@ -567,7 +567,7 @@ const ta: Record<MessageKey, string> = {
   "search.noPeople": "நபர்கள் யாரும் கிடைக்கவில்லை.",
   "search.noTopics": "தலைப்புகள் எதுவும் கிடைக்கவில்லை.",
   "search.tryDifferent": "வேறு சொல், எழுத்தாளர் பெயர் அல்லது தலைப்பை முயற்சிக்கவும்.",
-  "search.authorOnMedium": "Medium இல் எழுத்தாளர்",
+  "search.authorOnMedium": "Mediam.lk இல் எழுத்தாளர்",
 
   "reading.countOne": "இந்தச் சாதனத்தில் சேமிக்கப்பட்ட {count} கதை",
   "reading.countMany": "இந்தச் சாதனத்தில் சேமிக்கப்பட்ட {count} கதைகள்",
@@ -583,7 +583,7 @@ const ta: Record<MessageKey, string> = {
     "உங்கள் ஊட்டத்தை உருவாக்க எழுத்தாளர்களைப் பின்தொடருங்கள்",
   "following.emptyBody":
     "கீழே சில எழுத்தாளர்களைத் தேர்ந்தெடுங்கள். அவர்களின் கதைகள் இங்கேயும் முகப்புப் பக்கத்தின் பின்தொடர்வது தாவலிலும் தோன்றும்.",
-  "following.authorsTitle": "Medium இல் உள்ள எழுத்தாளர்கள்",
+  "following.authorsTitle": "Mediam.lk இல் உள்ள எழுத்தாளர்கள்",
   "following.viewProfile": "சுயவிவரத்தையும் கதைகளையும் பார்க்கவும்",
 
   "write.editStory": "கதையைத் திருத்து",
@@ -614,7 +614,7 @@ const ta: Record<MessageKey, string> = {
   "draft.saveAria": "படிப்புப் பட்டியலில் சேமி",
 
   "author.storiesBy": "{name} எழுதிய கதைகள்",
-  "author.writer": "Medium இல் எழுத்தாளர்.",
+  "author.writer": "Mediam.lk இல் எழுத்தாளர்.",
   "author.countOne": "{count} கதை · {minutes} நிமிட வாசிப்பு",
   "author.countMany": "{count} கதைகள் · {minutes} நிமிட வாசிப்பு",
 
@@ -643,21 +643,21 @@ const ta: Record<MessageKey, string> = {
   "profile.untitled": "தலைப்பற்ற கதை",
   "profile.edit": "திருத்து",
 
-  "auth.join": "Medium இல் சேருங்கள்.",
+  "auth.join": "Mediam.lk இல் சேருங்கள்.",
   "auth.joinBody":
     "சிறந்த கதைகளை உங்கள் மின்னஞ்சலில் பெற, உங்கள் முகப்பைத் தனிப்பயனாக்க, நீங்கள் விரும்பும் எழுத்தாளர்கள் மற்றும் தலைப்புகளைப் பின்தொடர கணக்கை உருவாக்குங்கள்.",
   "auth.signUpGoogle": "Google மூலம் பதிவு செய்யுங்கள்",
   "auth.signUpEmail": "மின்னஞ்சல் மூலம் பதிவு செய்யுங்கள்",
   "auth.haveAccount": "ஏற்கனவே கணக்கு உள்ளதா?",
   "auth.termsSignUp":
-    "“பதிவு செய்” என்பதைக் கிளிக் செய்வதன் மூலம் Medium இன் சேவை விதிமுறைகளை ஏற்கிறீர்கள் மற்றும் Medium இன் தனியுரிமைக் கொள்கை உங்களுக்குப் பொருந்தும் என்பதை ஒப்புக்கொள்கிறீர்கள்.",
+    "“பதிவு செய்” என்பதைக் கிளிக் செய்வதன் மூலம் Mediam.lk இன் சேவை விதிமுறைகளை ஏற்கிறீர்கள் மற்றும் Mediam.lk இன் தனியுரிமைக் கொள்கை உங்களுக்குப் பொருந்தும் என்பதை ஒப்புக்கொள்கிறீர்கள்.",
   "auth.welcomeBack": "மீண்டும் வருக.",
   "auth.signInGoogle": "Google மூலம் உள்நுழையுங்கள்",
   "auth.signInEmail": "மின்னஞ்சல் மூலம் உள்நுழையுங்கள்",
   "auth.noAccount": "கணக்கு இல்லையா?",
   "auth.createOne": "ஒன்றை உருவாக்குங்கள்",
   "auth.termsSignIn":
-    "“உள்நுழை” என்பதைக் கிளிக் செய்வதன் மூலம் Medium இன் சேவை விதிமுறைகளை ஏற்கிறீர்கள் மற்றும் Medium இன் தனியுரிமைக் கொள்கை உங்களுக்குப் பொருந்தும் என்பதை ஒப்புக்கொள்கிறீர்கள்.",
+    "“உள்நுழை” என்பதைக் கிளிக் செய்வதன் மூலம் Mediam.lk இன் சேவை விதிமுறைகளை ஏற்கிறீர்கள் மற்றும் Mediam.lk இன் தனியுரிமைக் கொள்கை உங்களுக்குப் பொருந்தும் என்பதை ஒப்புக்கொள்கிறீர்கள்.",
   "auth.signUpEmailTitle": "மின்னஞ்சல் மூலம் பதிவு செய்யுங்கள்",
   "auth.signUpEmailBody":
     "கணக்கை உருவாக்க உங்கள் மின்னஞ்சல் முகவரியை உள்ளிடுங்கள்.",
@@ -695,8 +695,8 @@ const ta: Record<MessageKey, string> = {
   "post.commentSentLocal":
     "இந்தச் சாதனத்தில் சேமிக்கப்பட்டு கீழே காட்டப்படுகிறது.",
   "post.commentSentRemote": "அனுமதிக்கப்பட்ட பிறகு கீழே தோன்றும்!",
-  "post.moreFromMedium": "Medium இலிருந்து மேலும்",
-  "post.fromMedium": "Medium இலிருந்து",
+  "post.moreFromMedium": "Mediam.lk இலிருந்து மேலும்",
+  "post.fromMedium": "Mediam.lk இலிருந்து",
   "post.searchPlaceholder": "தேடு..",
   "post.shareIdeas":
     "உங்கள் கருத்துகளை மில்லியன் கணக்கான வாசகர்களுடன் பகிருங்கள்.",
@@ -717,7 +717,7 @@ const ta: Record<MessageKey, string> = {
   "post.subscribeHeading": "{name} வெளியிடும் ஒவ்வொரு முறையும் மின்னஞ்சல் பெறுங்கள்.",
   "post.invalidEmail": "சரியான மின்னஞ்சல் முகவரியை உள்ளிடுங்கள்.",
   "post.subscribeNote":
-    "பதிவு செய்வதன் மூலம், உங்களிடம் ஏற்கனவே இல்லையெனில் Medium கணக்கு உருவாக்கப்படும். எங்கள் தனியுரிமை நடைமுறைகள் பற்றிய கூடுதல் தகவலுக்கு எங்கள் தனியுரிமைக் கொள்கையைப் பார்க்கவும்.",
+    "பதிவு செய்வதன் மூலம், உங்களிடம் ஏற்கனவே இல்லையெனில் Mediam.lk கணக்கு உருவாக்கப்படும். எங்கள் தனியுரிமை நடைமுறைகள் பற்றிய கூடுதல் தகவலுக்கு எங்கள் தனியுரிமைக் கொள்கையைப் பார்க்கவும்.",
   "post.moreFrom": "{name} இடமிருந்து மேலும்",
 
   "info.help": "உதவி",
@@ -730,10 +730,10 @@ const ta: Record<MessageKey, string> = {
   "info.about": "பற்றி",
   "info.knowable": "அறியக்கூடியது",
   "legacy.search": "தேடு",
-  "legacy.searchPlaceholder": "Medium தேடு",
+  "legacy.searchPlaceholder": "Mediam.lk தேடு",
   "legacy.notWorking": "இன்னும் வேலை செய்யவில்லை",
   "legacy.almostThere": "கிட்டத்தட்ட முடிந்தது!",
-  "legacy.finishAccount": "முழு Medium அனுபவத்திற்காக உங்கள் கணக்கை உருவாக்குவதை முடிக்கவும்.",
+  "legacy.finishAccount": "முழு Mediam.lk அனுபவத்திற்காக உங்கள் கணக்கை உருவாக்குவதை முடிக்கவும்.",
   "legacy.fullName": "உங்கள் முழுப் பெயர்",
   "legacy.fullNamePlaceholder": "முழுப் பெயர்",
   "legacy.yourEmail": "உங்கள் மின்னஞ்சல்:",
@@ -746,7 +746,7 @@ const ro: Record<MessageKey, string> = {
   "nav.readingList": "Listă de lectură",
   "nav.write": "Scrie",
   "nav.search": "Caută",
-  "nav.searchPlaceholder": "Caută pe Medium",
+  "nav.searchPlaceholder": "Caută pe Mediam.lk",
   "nav.signIn": "Conectare",
   "nav.signOut": "Deconectare",
   "nav.getStarted": "Începe",
@@ -773,8 +773,8 @@ const ro: Record<MessageKey, string> = {
   "common.minRead": "{count} min de citit",
   "common.follow": "Urmărește",
   "common.following": "Urmărești",
-  "common.backToMedium": "Înapoi la Medium",
-  "common.reader": "Cititor Medium",
+  "common.backToMedium": "Înapoi la Mediam.lk",
+  "common.reader": "Cititor Mediam.lk",
   "common.local": "Local",
   "common.saveToReadingList": "Salvează în lista de lectură",
   "common.removeFromReadingList": "Elimină din lista de lectură",
@@ -801,7 +801,7 @@ const ro: Record<MessageKey, string> = {
   "home.search": "Caută",
   "home.readingList": "Listă de lectură",
   "home.metaDescription":
-    "O clonă Medium construită cu Next.js, Tailwind CSS și Sanity.",
+    "O clonă Mediam.lk construită cu Next.js, Tailwind CSS și Sanity.",
 
   "search.title": "Caută",
   "search.placeholder": "Caută povești, oameni și subiecte",
@@ -811,7 +811,7 @@ const ro: Record<MessageKey, string> = {
   "search.noPeople": "Nu am găsit oameni.",
   "search.noTopics": "Nu am găsit subiecte.",
   "search.tryDifferent": "Încearcă un alt cuvânt, numele unui autor sau un subiect.",
-  "search.authorOnMedium": "Autor pe Medium",
+  "search.authorOnMedium": "Autor pe Mediam.lk",
 
   "reading.countOne": "{count} poveste salvată pe acest dispozitiv",
   "reading.countMany": "{count} povești salvate pe acest dispozitiv",
@@ -826,7 +826,7 @@ const ro: Record<MessageKey, string> = {
   "following.emptyTitle": "Urmărește autori pentru a-ți construi fluxul",
   "following.emptyBody":
     "Alege câțiva scriitori mai jos. Poveștile lor vor apărea aici și în fila Urmărești de pe pagina principală.",
-  "following.authorsTitle": "Autori pe Medium",
+  "following.authorsTitle": "Autori pe Mediam.lk",
   "following.viewProfile": "Vezi profilul și poveștile",
 
   "write.editStory": "Editează povestea",
@@ -855,7 +855,7 @@ const ro: Record<MessageKey, string> = {
   "draft.saveAria": "Salvează în lista de lectură",
 
   "author.storiesBy": "Povești de {name}",
-  "author.writer": "Scriitor pe Medium.",
+  "author.writer": "Scriitor pe Mediam.lk.",
   "author.countOne": "{count} poveste · {minutes} min de citit",
   "author.countMany": "{count} povești · {minutes} min de citit",
 
@@ -884,21 +884,21 @@ const ro: Record<MessageKey, string> = {
   "profile.untitled": "Poveste fără titlu",
   "profile.edit": "Editează",
 
-  "auth.join": "Alătură-te Medium.",
+  "auth.join": "Alătură-te Mediam.lk.",
   "auth.joinBody":
     "Creează un cont pentru a primi povești grozave în inbox, pentru a-ți personaliza pagina principală și pentru a urmări autorii și subiectele care îți plac.",
   "auth.signUpGoogle": "Înregistrează-te cu Google",
   "auth.signUpEmail": "Înregistrează-te cu email",
   "auth.haveAccount": "Ai deja un cont?",
   "auth.termsSignUp":
-    "Făcând clic pe „Înregistrează-te”, ești de acord cu Termenii de utilizare ai Medium și confirmi că Politica de confidențialitate a Medium ți se aplică.",
+    "Făcând clic pe „Înregistrează-te”, ești de acord cu Termenii de utilizare ai Mediam.lk și confirmi că Politica de confidențialitate a Mediam.lk ți se aplică.",
   "auth.welcomeBack": "Bine ai revenit.",
   "auth.signInGoogle": "Conectează-te cu Google",
   "auth.signInEmail": "Conectează-te cu email",
   "auth.noAccount": "Nu ai cont?",
   "auth.createOne": "Creează unul",
   "auth.termsSignIn":
-    "Făcând clic pe „Conectează-te”, ești de acord cu Termenii de utilizare ai Medium și confirmi că Politica de confidențialitate a Medium ți se aplică.",
+    "Făcând clic pe „Conectează-te”, ești de acord cu Termenii de utilizare ai Mediam.lk și confirmi că Politica de confidențialitate a Mediam.lk ți se aplică.",
   "auth.signUpEmailTitle": "Înregistrează-te cu email",
   "auth.signUpEmailBody":
     "Introdu adresa de email pentru a crea un cont.",
@@ -935,8 +935,8 @@ const ro: Record<MessageKey, string> = {
   "post.commentSent": "Comentariul tău a fost trimis!",
   "post.commentSentLocal": "Salvat pe acest dispozitiv și afișat mai jos.",
   "post.commentSentRemote": "După aprobare va apărea mai jos!",
-  "post.moreFromMedium": "Mai mult de pe Medium",
-  "post.fromMedium": "De pe Medium",
+  "post.moreFromMedium": "Mai mult de pe Mediam.lk",
+  "post.fromMedium": "De pe Mediam.lk",
   "post.searchPlaceholder": "Caută..",
   "post.shareIdeas":
     "Împărtășește-ți ideile cu milioane de cititori.",
@@ -957,7 +957,7 @@ const ro: Record<MessageKey, string> = {
   "post.subscribeHeading": "Primește un email ori de câte ori {name} publică.",
   "post.invalidEmail": "Introdu o adresă de email validă.",
   "post.subscribeNote":
-    "Prin înregistrare, vei crea un cont Medium dacă nu ai deja unul. Consultă Politica de confidențialitate pentru mai multe informații despre practicile noastre de confidențialitate.",
+    "Prin înregistrare, vei crea un cont Mediam.lk dacă nu ai deja unul. Consultă Politica de confidențialitate pentru mai multe informații despre practicile noastre de confidențialitate.",
   "post.moreFrom": "mai mult de la {name}",
 
   "info.help": "Ajutor",
@@ -970,10 +970,10 @@ const ro: Record<MessageKey, string> = {
   "info.about": "Despre",
   "info.knowable": "Knowable",
   "legacy.search": "Caută",
-  "legacy.searchPlaceholder": "Caută pe Medium",
+  "legacy.searchPlaceholder": "Caută pe Mediam.lk",
   "legacy.notWorking": "Nu funcționează încă",
   "legacy.almostThere": "Aproape gata!",
-  "legacy.finishAccount": "Termină crearea contului pentru experiența Medium completă.",
+  "legacy.finishAccount": "Termină crearea contului pentru experiența Mediam.lk completă.",
   "legacy.fullName": "Numele tău complet",
   "legacy.fullNamePlaceholder": "Nume complet",
   "legacy.yourEmail": "Emailul tău:",

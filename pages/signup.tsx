@@ -59,7 +59,7 @@ export default function SignUpPage() {
       const provider = new GoogleAuthProvider();
       const result = await signInWithPopup(auth, provider);
       const displayName =
-        result.user.displayName || result.user.email?.split("@")[0] || "Medium reader";
+        result.user.displayName || result.user.email?.split("@")[0] || "Mediam.lk reader";
       saveProfile({ role, displayName, bio: "" });
       router.push(next);
     } catch (err: any) {
@@ -72,7 +72,7 @@ export default function SignUpPage() {
   return (
     <>
       <Head>
-        <title>{c("joinMedium")} | Medium</title>
+        <title>{c("joinMedium")} | Mediam.lk</title>
       </Head>
       <AuthLayout
         title={c("joinMedium")}

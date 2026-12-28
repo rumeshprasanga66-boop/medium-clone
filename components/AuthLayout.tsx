@@ -18,11 +18,7 @@ export default function AuthLayout({ title, subtitle, children, footer }: Props)
     <div className="min-h-screen bg-[#f7f7f5] font-poppins dark:bg-[#191919]">
       <header className="wrapper flex h-20 items-center justify-between px-4 sm:px-6">
         <Link href="/">
-          <img
-            src="https://miro.medium.com/max/8978/1*s986xIGqhfsN8U--09_AdA.png"
-            alt="Medium"
-            className="h-8 cursor-pointer"
-          />
+          <span className="h-8 cursor-pointer font-bold">Mediam.lk</span>
         </Link>
         <Link href="/">
           <span className="text-sm text-gray-600 hover:text-black dark:text-gray-300 dark:hover:text-white">
@@ -35,10 +31,10 @@ export default function AuthLayout({ title, subtitle, children, footer }: Props)
         <section className="hidden overflow-hidden rounded-2xl bg-[#191919] p-10 text-white lg:flex lg:flex-col lg:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-green-400">
-              Medium
+              Mediam.lk
             </p>
             <h1 className="mt-8 max-w-sm text-4xl font-semibold leading-tight">
-              Every idea needs a medium.
+              Every idea needs Mediam.lk.
             </h1>
             <p className="mt-5 max-w-sm text-sm leading-6 text-gray-300">
               Read writers who challenge you, follow the topics you care about,

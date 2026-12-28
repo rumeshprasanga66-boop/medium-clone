@@ -41,7 +41,7 @@ export default function Home({ articles }: Props) {
   return (
     <div className="min-h-screen bg-white pb-16 font-poppins sm:pb-0 dark:bg-[#191919]">
       <Head>
-        <title>Medium Blog</title>
+        <title>Mediam.lk Blog</title>
         <meta name="description" content={t("home.metaDescription")} />
         <link rel="icon" href="/favicon.ico" />
       </Head>

@@ -11,7 +11,7 @@ function Hero() {
         <div className="space-y-5 px-8 sm:px-10">
           <h1 className="max-w-xl font-serif text-4xl leading-tight sm:text-6xl">
             <span className="underline decoration-black decoration-4">
-              Medium
+              Mediam.lk
             </span>{" "}
             {t("hero.titleRest")}
           </h1>
@@ -31,11 +31,6 @@ function Hero() {
             </Link>
           </div>
         </div>
-        <img
-          className="hidden h-64 md:inline-flex lg:h-full"
-          src="https://iconape.com/wp-content/png_logo_vector/medium-m.png"
-          alt=""
-        />
       </div>
     </div>
   );

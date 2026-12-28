@@ -59,7 +59,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Medium-style dark mode: override the hard-coded utility colors used across the legacy pages. */
+/* Mediam.lk-style dark mode: override the hard-coded utility colors used across the legacy pages. */
 .dark body {
   background-color: #191919;
   color: #e6e6e6;

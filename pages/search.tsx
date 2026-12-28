@@ -68,7 +68,7 @@ export default function Search({ articles }: Props) {
   return (
     <div className="min-h-screen bg-white pb-20 font-poppins dark:bg-[#191919]">
       <Head>
-        <title>{term ? `${query} - ${t("search.title")}` : t("search.title")} | Medium</title>
+        <title>{term ? `${query} - ${t("search.title")}` : t("search.title")} | Mediam.lk</title>
       </Head>
       <Header />
       <div className="wrapper max-w-4xl px-4 pt-[98px] sm:px-6">

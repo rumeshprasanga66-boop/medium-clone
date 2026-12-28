@@ -32,7 +32,7 @@ export default function Info({ slug }: Props) {
   return (
     <div className="min-h-screen bg-white pb-20 font-poppins dark:bg-[#191919]">
       <Head>
-        <title>{title} | Medium</title>
+        <title>{title} | Mediam.lk</title>
       </Head>
       <Header />
       <article className="wrapper max-w-3xl px-4 pt-[98px] sm:px-6">

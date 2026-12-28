@@ -62,7 +62,7 @@ export default function MembershipPage() {
   return (
     <div className="min-h-screen bg-[#f7f7f5] pb-20 font-poppins dark:bg-[#191919]">
       <Head>
-        <title>{c("membership")} | Medium</title>
+        <title>{c("membership")} | Mediam.lk</title>
       </Head>
       <Header />
 

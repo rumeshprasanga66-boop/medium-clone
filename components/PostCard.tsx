@@ -78,7 +78,7 @@ export default function PostCard({ article, showImage = true }: Props) {
             )}
             {external && (
               <span className="inline-flex items-center gap-1 rounded-full bg-gray-900 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white dark:bg-gray-100 dark:text-gray-900">
-                Medium
+                Mediam.lk
                 <FiExternalLink className="h-2.5 w-2.5" />
               </span>
             )}
@@ -99,7 +99,7 @@ export default function PostCard({ article, showImage = true }: Props) {
               <span aria-hidden>·</span>
               {external ? (
                 <span className="inline-flex items-center gap-1 font-medium text-gray-700 dark:text-gray-300">
-                  Read on Medium
+                  Read on Mediam.lk
                   <FiExternalLink className="h-3 w-3" />
                 </span>
               ) : (

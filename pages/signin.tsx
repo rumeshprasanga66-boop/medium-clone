@@ -63,7 +63,7 @@ export default function SignInPage() {
   return (
     <>
       <Head>
-        <title>{c("signIn")} | Medium</title>
+        <title>{c("signIn")} | Mediam.lk</title>
       </Head>
       <AuthLayout
         title={c("welcomeBack")}

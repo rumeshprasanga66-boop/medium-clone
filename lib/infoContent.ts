@@ -11,19 +11,19 @@ export const infoContent: Record<string, Record<string, string>> = {
     "info.help.s3h": "Accounts",
     "info.help.s3b":
       "Create an account with email or sign in with Google. Your session is managed by Firebase and you can sign out from the account menu.",
-    "info.status.intro": "Current availability of the Medium clone.",
+    "info.status.intro": "Current availability of the Mediam.lk clone.",
     "info.status.s1h": "All systems operational",
     "info.status.s1b":
       "Stories, search, comments, reading lists and the editor are available. Content is served from Sanity with local drafts stored in your browser.",
     "info.writers.intro":
-      "Write on Medium and reach readers who care about your ideas.",
+      "Write on Mediam.lk and reach readers who care about your ideas.",
     "info.writers.s1h": "Start a story",
     "info.writers.s1b":
       "Use the write page to publish your first story. Add topics so readers can discover it from the home feed and topic pages.",
     "info.writers.s2h": "Build an audience",
     "info.writers.s2b":
       "Readers can follow authors, clap for stories, leave responses and save posts to their reading list.",
-    "info.blog.intro": "Product notes and updates from the Medium clone team.",
+    "info.blog.intro": "Product notes and updates from the Mediam.lk clone team.",
     "info.blog.s1h": "What is new",
     "info.blog.s1b":
       "This build adds reading progress, a table of contents, claps, responses, bookmarks, follows, dark mode, local drafts and search across stories, people and topics.",
@@ -38,7 +38,7 @@ export const infoContent: Record<string, Record<string, string>> = {
     "info.privacy.s2h": "What we do not do",
     "info.privacy.s2b":
       "We do not sell personal data. Local drafts never leave your device unless you publish them through a connected backend.",
-    "info.terms.intro": "The rules for using this Medium clone.",
+    "info.terms.intro": "The rules for using this Mediam.lk clone.",
     "info.terms.s1h": "Use of the service",
     "info.terms.s1b":
       "This is a demonstration project. Content is provided as-is and accounts may be reset during development.",
@@ -46,7 +46,7 @@ export const infoContent: Record<string, Record<string, string>> = {
     "info.terms.s2b":
       "You keep ownership of the stories you write. By publishing, you allow other readers to view and respond to your work.",
     "info.about.intro":
-      "A full-featured Medium clone built with Next.js, Sanity, Firebase and Tailwind CSS.",
+      "A full-featured Mediam.lk clone built with Next.js, Sanity, Firebase and Tailwind CSS.",
     "info.about.s1h": "What is included",
     "info.about.s1b":
       "A home feed with topic filters, story pages with reading progress and a table of contents, claps, responses, bookmarks, follows, author pages, topic pages, search, a writing editor with drafts, authentication and dark mode.",
@@ -68,12 +68,12 @@ export const infoContent: Record<string, Record<string, string>> = {
     "info.help.s3h": "ගිණුම්",
     "info.help.s3b":
       "ඊමේල් සමඟ ගිණුමක් සාදන්න හෝ Google සමඟ පිවිසෙන්න. ඔබේ සැසිය Firebase මගින් කළමනාකරණය වන අතර ගිණුම් මෙනුවෙන් පිටවිය හැක.",
-    "info.status.intro": "Medium පිටපතේ වත්මන් ලබා ගැනීමේ තත්ත්වය.",
+    "info.status.intro": "Mediam.lk පිටපතේ වත්මන් ලබා ගැනීමේ තත්ත්වය.",
     "info.status.s1h": "සියලු පද්ධති ක්‍රියාත්මක වේ",
     "info.status.s1b":
       "කතා, සෙවීම, අදහස්, කියවීම් ලැයිස්තු සහ සංස්කාරකය ලබා ගත හැක. අන්තර්ගතය Sanity වෙතින් ලබා දෙන අතර දේශීය කෙටුම්පත් ඔබේ බ්‍රව්සරයේ සුරකිනු ලැබේ.",
     "info.writers.intro":
-      "Medium හි ලියන්න සහ ඔබේ අදහස්වලට වැදගත්කම දෙන පාඨකයින් වෙත ළඟා වන්න.",
+      "Mediam.lk හි ලියන්න සහ ඔබේ අදහස්වලට වැදගත්කම දෙන පාඨකයින් වෙත ළඟා වන්න.",
     "info.writers.s1h": "කතාවක් අරඹන්න",
     "info.writers.s1b":
       "ඔබේ පළමු කතාව ප්‍රකාශ කිරීමට ලියන පිටුව භාවිතා කරන්න. පාඨකයින්ට මුල් පිටුවෙන් සහ මාතෘකා පිටුවලින් එය සොයාගත හැකි වන පරිදි මාතෘකා එක් කරන්න.",
@@ -81,7 +81,7 @@ export const infoContent: Record<string, Record<string, string>> = {
     "info.writers.s2b":
       "පාඨකයින්ට කතුවරුන් පිළිපැදීමට, කතාවලට අත්පුඩි ගැසීමට, පිළිතුරු දීමට සහ ලිපි කියවීම් ලැයිස්තුවට සුරැකීමට හැක.",
     "info.blog.intro":
-      "Medium පිටපත් කණ්ඩායමෙන් නිෂ්පාදන සටහන් සහ යාවත්කාලීන.",
+      "Mediam.lk පිටපත් කණ්ඩායමෙන් නිෂ්පාදන සටහන් සහ යාවත්කාලීන.",
     "info.blog.s1h": "අලුතින් ඇත්තේ කුමක්ද",
     "info.blog.s1b":
       "මෙම අනුවාදයට කියවීමේ ප්‍රගතිය, අන්තර්ගත වගුව, අත්පුඩි, පිළිතුරු, පිටු සලකුණු, පිළිපැදීම්, අඳුරු මාදිලිය, දේශීය කෙටුම්පත් සහ කතා, පුද්ගලයින් හා මාතෘකා හරහා සෙවීම එක් කරයි.",
@@ -97,7 +97,7 @@ export const infoContent: Record<string, Record<string, string>> = {
     "info.privacy.s2h": "අපි නොකරන දේ",
     "info.privacy.s2b":
       "අපි පුද්ගලික දත්ත විකුණන්නේ නොවේ. සම්බන්ධිත backend එකක් හරහා ඔබ ඒවා ප්‍රකාශ නොකරන්නේ නම් දේශීය කෙටුම්පත් ඔබේ උපාංගයෙන් පිටව නොයයි.",
-    "info.terms.intro": "මෙම Medium පිටපත භාවිතා කිරීමේ නීති.",
+    "info.terms.intro": "මෙම Mediam.lk පිටපත භාවිතා කිරීමේ නීති.",
     "info.terms.s1h": "සේවාව භාවිතය",
     "info.terms.s1b":
       "මෙය ආදර්ශන ව්‍යාපෘතියකි. අන්තර්ගතය ඇති පරිදි ලබා දෙන අතර සංවර්ධනය අතරතුර ගිණුම් යළි සැකසිය හැක.",
@@ -105,7 +105,7 @@ export const infoContent: Record<string, Record<string, string>> = {
     "info.terms.s2b":
       "ඔබ ලියන කතාවල හිමිකම ඔබ සතුව පවතී. ප්‍රකාශ කිරීමෙන් ඔබ වෙනත් පාඨකයින්ට ඔබේ කාර්යය බැලීමට සහ පිළිතුරු දීමට ඉඩ දෙයි.",
     "info.about.intro":
-      "Next.js, Sanity, Firebase සහ Tailwind CSS සමඟ නිර්මිත සම්පූර්ණ විශේෂාංග සහිත Medium පිටපතක්.",
+      "Next.js, Sanity, Firebase සහ Tailwind CSS සමඟ නිර්මිත සම්පූර්ණ විශේෂාංග සහිත Mediam.lk පිටපතක්.",
     "info.about.s1h": "ඇතුළත් වන්නේ කුමක්ද",
     "info.about.s1b":
       "මාතෘකා පෙරහන් සහිත මුල් පිටු feed එකක්, කියවීමේ ප්‍රගතිය සහ අන්තර්ගත වගුවක් සහිත කතා පිටු, අත්පුඩි, පිළිතුරු, පිටු සලකුණු, පිළිපැදීම්, කතු පිටු, මාතෘකා පිටු, සෙවීම, කෙටුම්පත් සහිත ලේඛන සංස්කාරකයක්, authentication සහ අඳුරු මාදිලිය.",
@@ -126,12 +126,12 @@ export const infoContent: Record<string, Record<string, string>> = {
     "info.help.s3h": "கணக்குகள்",
     "info.help.s3b":
       "மின்னஞ்சலுடன் கணக்கை உருவாக்குங்கள் அல்லது Google மூலம் உள்நுழையுங்கள். உங்கள் அமர்வு Firebase மூலம் நிர்வகிக்கப்படுகிறது, கணக்கு மெனுவிலிருந்து வெளியேறலாம்.",
-    "info.status.intro": "Medium படியின் தற்போதைய கிடைக்கும் நிலை.",
+    "info.status.intro": "Mediam.lk படியின் தற்போதைய கிடைக்கும் நிலை.",
     "info.status.s1h": "அனைத்து அமைப்புகளும் இயங்குகின்றன",
     "info.status.s1b":
       "கதைகள், தேடல், கருத்துகள், படிப்புப் பட்டியல்கள் மற்றும் எடிட்டர் கிடைக்கின்றன. உள்ளடக்கம் Sanity இலிருந்து வழங்கப்படுகிறது, உள்ளூர் வரைவுகள் உங்கள் உலாவியில் சேமிக்கப்படுகின்றன.",
     "info.writers.intro":
-      "Medium இல் எழுதுங்கள், உங்கள் கருத்துகளை மதிக்கும் வாசகர்களை அடையுங்கள்.",
+      "Mediam.lk இல் எழுதுங்கள், உங்கள் கருத்துகளை மதிக்கும் வாசகர்களை அடையுங்கள்.",
     "info.writers.s1h": "ஒரு கதையைத் தொடங்குங்கள்",
     "info.writers.s1b":
       "உங்கள் முதல் கதையை வெளியிட எழுது பக்கத்தைப் பயன்படுத்துங்கள். வாசகர்கள் முகப்பு ஊட்டம் மற்றும் தலைப்புப் பக்கங்களில் கண்டறிய தலைப்புகளைச் சேர்க்கவும்.",
@@ -139,7 +139,7 @@ export const infoContent: Record<string, Record<string, string>> = {
     "info.writers.s2b":
       "வாசகர்கள் எழுத்தாளர்களைப் பின்தொடரலாம், கதைகளுக்குக் கைத்தட்டலாம், பதில்களை விடலாம், இடுகைகளைப் படிப்புப் பட்டியலில் சேமிக்கலாம்.",
     "info.blog.intro":
-      "Medium படி குழுவின் தயாரிப்பு குறிப்புகள் மற்றும் புதுப்பிப்புகள்.",
+      "Mediam.lk படி குழுவின் தயாரிப்பு குறிப்புகள் மற்றும் புதுப்பிப்புகள்.",
     "info.blog.s1h": "புதியது என்ன",
     "info.blog.s1b":
       "இந்தப் பதிப்பு வாசிப்பு முன்னேற்றம், உள்ளடக்க அட்டவணை, கைத்தட்டல்கள், பதில்கள், புக்மார்க்குகள், பின்தொடர்வுகள், இருண்ட பயன்முறை, உள்ளூர் வரைவுகள் மற்றும் கதைகள், நபர்கள், தலைப்புகள் முழுவதும் தேடலைச் சேர்க்கிறது.",
@@ -154,7 +154,7 @@ export const infoContent: Record<string, Record<string, string>> = {
     "info.privacy.s2h": "நாங்கள் செய்யாதவை",
     "info.privacy.s2b":
       "நாங்கள் தனிப்பட்ட தரவை விற்க மாட்டோம். இணைக்கப்பட்ட பின்தளம் மூலம் நீங்கள் வெளியிடாத வரை உள்ளூர் வரைவுகள் உங்கள் சாதனத்தை விட்டு வெளியேறாது.",
-    "info.terms.intro": "இந்த Medium படியைப் பயன்படுத்துவதற்கான விதிகள்.",
+    "info.terms.intro": "இந்த Mediam.lk படியைப் பயன்படுத்துவதற்கான விதிகள்.",
     "info.terms.s1h": "சேவையின் பயன்பாடு",
     "info.terms.s1b":
       "இது ஒரு விளக்கத் திட்டம். உள்ளடக்கம் அப்படியே வழங்கப்படுகிறது, மேம்பாட்டின் போது கணக்குகள் மீட்டமைக்கப்படலாம்.",
@@ -162,7 +162,7 @@ export const infoContent: Record<string, Record<string, string>> = {
     "info.terms.s2b":
       "நீங்கள் எழுதும் கதைகளின் உரிமை உங்களிடம் இருக்கும். வெளியிடுவதன் மூலம், மற்ற வாசகர்கள் உங்கள் படைப்பைப் பார்க்கவும் பதிலளிக்கவும் அனுமதிக்கிறீர்கள்.",
     "info.about.intro":
-      "Next.js, Sanity, Firebase மற்றும் Tailwind CSS மூலம் உருவாக்கப்பட்ட முழு அம்ச Medium படி.",
+      "Next.js, Sanity, Firebase மற்றும் Tailwind CSS மூலம் உருவாக்கப்பட்ட முழு அம்ச Mediam.lk படி.",
     "info.about.s1h": "என்ன அடங்கும்",
     "info.about.s1b":
       "தலைப்பு வடிகட்டிகளுடன் முகப்பு ஊட்டம், வாசிப்பு முன்னேற்றம் மற்றும் உள்ளடக்க அட்டவணையுடன் கதைப் பக்கங்கள், கைத்தட்டல்கள், பதில்கள், புக்மார்க்குகள், பின்தொடர்வுகள், எழுத்தாளர் பக்கங்கள், தலைப்புப் பக்கங்கள், தேடல், வரைவுகளுடன் எழுத்து எடிட்டர், அங்கீகாரம் மற்றும் இருண்ட பயன்முறை.",
@@ -184,12 +184,12 @@ export const infoContent: Record<string, Record<string, string>> = {
     "info.help.s3h": "Conturi",
     "info.help.s3b":
       "Creează un cont cu email sau conectează-te cu Google. Sesiunea ta este gestionată de Firebase și te poți deconecta din meniul contului.",
-    "info.status.intro": "Disponibilitatea actuală a clonei Medium.",
+    "info.status.intro": "Disponibilitatea actuală a clonei Mediam.lk.",
     "info.status.s1h": "Toate sistemele funcționează",
     "info.status.s1b":
       "Poveștile, căutarea, comentariile, listele de lectură și editorul sunt disponibile. Conținutul este servit din Sanity, iar ciornele locale sunt stocate în browser.",
     "info.writers.intro":
-      "Scrie pe Medium și ajunge la cititorii cărora le pasă de ideile tale.",
+      "Scrie pe Mediam.lk și ajunge la cititorii cărora le pasă de ideile tale.",
     "info.writers.s1h": "Începe o poveste",
     "info.writers.s1b":
       "Folosește pagina de scriere pentru a publica prima poveste. Adaugă subiecte pentru ca cititorii să o descopere din fluxul principal și din paginile de subiect.",
@@ -197,7 +197,7 @@ export const infoContent: Record<string, Record<string, string>> = {
     "info.writers.s2b":
       "Cititorii pot urmări autori, aplauda povești, lăsa răspunsuri și salva postări în lista de lectură.",
     "info.blog.intro":
-      "Note despre produs și actualizări de la echipa clonei Medium.",
+      "Note despre produs și actualizări de la echipa clonei Mediam.lk.",
     "info.blog.s1h": "Ce este nou",
     "info.blog.s1b":
       "Această versiune adaugă progres de citire, cuprins, aplauze, răspunsuri, semne de carte, urmăriri, mod întunecat, ciorne locale și căutare în povești, oameni și subiecte.",
@@ -213,7 +213,7 @@ export const infoContent: Record<string, Record<string, string>> = {
     "info.privacy.s2h": "Ce nu facem",
     "info.privacy.s2b":
       "Nu vindem date personale. Ciornele locale nu părăsesc dispozitivul decât dacă le publici printr-un backend conectat.",
-    "info.terms.intro": "Regulile de utilizare a acestei clone Medium.",
+    "info.terms.intro": "Regulile de utilizare a acestei clone Mediam.lk.",
     "info.terms.s1h": "Utilizarea serviciului",
     "info.terms.s1b":
       "Acesta este un proiect demonstrativ. Conținutul este furnizat ca atare, iar conturile pot fi resetate în timpul dezvoltării.",
@@ -221,7 +221,7 @@ export const infoContent: Record<string, Record<string, string>> = {
     "info.terms.s2b":
       "Păstrezi proprietatea asupra poveștilor pe care le scrii. Publicând, permiți altor cititori să vadă și să răspundă la lucrarea ta.",
     "info.about.intro":
-      "O clonă Medium completă construită cu Next.js, Sanity, Firebase și Tailwind CSS.",
+      "O clonă Mediam.lk completă construită cu Next.js, Sanity, Firebase și Tailwind CSS.",
     "info.about.s1h": "Ce include",
     "info.about.s1b":
       "Un flux principal cu filtre de subiecte, pagini de poveste cu progres de citire și cuprins, aplauze, răspunsuri, semne de carte, urmăriri, pagini de autor, pagini de subiect, căutare, un editor de scriere cu ciorne, autentificare și mod întunecat.",
