@@ -5,7 +5,7 @@ const ENDPOINT = "https://clients5.google.com/translate_a/t";
 const USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 
-const CACHE_VERSION = "v30";
+const CACHE_VERSION = "v31";
 
 // Keep proper nouns readable and turn stiff written Sinhala into everyday spoken Sinhala.
 const SI_FORMALIZE: [string, string][] = [
