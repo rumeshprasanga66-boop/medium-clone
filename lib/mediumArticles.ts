@@ -7,7 +7,7 @@ export const MEDIUM_ARTICLES: Article[] = [
     title: "Your Agent Can Now Take Orders From Other Agents",
     description: "OpenAI Agents SDK 0.29 adds an A2A executor — serve a local agent as a task other systems can call, track and cancel.",
     slug: "your-agent-can-now-take-orders-from-other-agents",
-    imageUrl: "https://cdn-images-1.medium.com/max/1600/1*mq9Qp25CJOtpsNucT08DfQ.png",
+    imageUrl: "/medium/1-mq9qp25cjotpsnuct08dfq.webp",
     author: {
       name: "Piyushsaluja",
       slug: "piyushsaluja",
@@ -26,7 +26,7 @@ export const MEDIUM_ARTICLES: Article[] = [
     title: "Bun 1.5 Changed Defaults That Can Quietly Break Your Tests and Builds",
     description: "Bun.serve() and bun build now default to production, async assertions need await, and vi.mock() is hoisted. Here’s what to change, and a…",
     slug: "bun-1-5-changed-defaults-that-can-quietly-break-your-tests-and-builds",
-    imageUrl: "https://cdn-images-1.medium.com/max/1512/1*1eQw9nipn2hjyP359UUI1A.jpeg",
+    imageUrl: "/medium/1-1eqw9nipn2hjyp359uui1a.webp",
     author: {
       name: "Harsh N.",
       slug: "harsh-n",
@@ -45,7 +45,7 @@ export const MEDIUM_ARTICLES: Article[] = [
     title: "Claude’s 2x Has a Trap",
     description: "Double usage until Jan 3, plus one free reset that is worth an hour or most of a week. How to get the week, on any plan.",
     slug: "claude-s-2x-has-a-trap",
-    imageUrl: "https://cdn-images-1.medium.com/max/1760/1*I6Q333CmXsP6RW06nCuzMQ.png",
+    imageUrl: "/medium/1-i6q333cmxsp6rw06ncuzmq.webp",
     author: {
       name: "Aryan Deshmukh",
       slug: "aryan-deshmukh",
@@ -64,7 +64,7 @@ export const MEDIUM_ARTICLES: Article[] = [
     title: "NextAuth Session Null in Production: 7 Causes and Fixes",
     description: "I’m building Relia, a monitoring agent for small teams without an SRE.",
     slug: "nextauth-session-null-in-production-7-causes-and-fixes",
-    imageUrl: "https://cdn-images-1.medium.com/max/1400/0*mW4NayzKRXr3kewf.png",
+    imageUrl: "/medium/0-mw4nayzkrxr3kewf.webp",
     author: {
       name: "Tryrelia",
       slug: "tryrelia",
@@ -83,7 +83,7 @@ export const MEDIUM_ARTICLES: Article[] = [
     title: "I Built One Next.js 16 App: Routing, Layouts, Server Components, API Routes, Server Actions",
     description: "A small dashboard on Next.js 16.5.3 with real build output, curl responses, a 60,578-byte import and a stale page I had to fix",
     slug: "i-built-one-next-js-16-app-routing-layouts-server-components-api-routes-server-a",
-    imageUrl: "https://cdn-images-1.medium.com/max/1400/1*RMoMHQrDNPwZ3q_grqqPOQ.png",
+    imageUrl: "/medium/1-rmomhqrdnpwz3q-grqqpoq.webp",
     author: {
       name: "Pratham Shah",
       slug: "pratham-shah",
@@ -102,7 +102,7 @@ export const MEDIUM_ARTICLES: Article[] = [
     title: "100 Requests, 100 ms Each, 145 ms Total: How Node.js Handles Many Requests on One Thread",
     description: "Concurrency vs parallelism, what the operating system and libuv’s thread pool do while your JavaScript waits, and when cluster or worker…",
     slug: "100-requests-100-ms-each-145-ms-total-how-node-js-handles-many-requests-on-one-t",
-    imageUrl: "https://cdn-images-1.medium.com/max/1400/1*-UP-DwD-FTMH0Mef1EdmbA.png",
+    imageUrl: "/medium/1-up-dwd-ftmh0mef1edmba.webp",
     author: {
       name: "Pratham Shah",
       slug: "pratham-shah",
@@ -121,7 +121,7 @@ export const MEDIUM_ARTICLES: Article[] = [
     title: "An 86 ms Health Check That Should Take 2: Blocking vs Non-Blocking Code in Node.js",
     description: "What blocks the event loop, what that does to other requests, how to spot it, and how to fix it, with every example run on Node 24",
     slug: "an-86-ms-health-check-that-should-take-2-blocking-vs-non-blocking-code-in-node-j",
-    imageUrl: "https://cdn-images-1.medium.com/max/1400/1*wKEbXGJUSi_c2F9tgSHtVQ.png",
+    imageUrl: "/medium/1-wkebxgjusi-c2f9tgshtvq.webp",
     author: {
       name: "Pratham Shah",
       slug: "pratham-shah",
@@ -140,7 +140,7 @@ export const MEDIUM_ARTICLES: Article[] = [
     title: "Cleanup: the old way vs the modern way",
     description: "What happens to the database connection when opening the cache fails?",
     slug: "cleanup-the-old-way-vs-the-modern-way",
-    imageUrl: "https://cdn-images-1.medium.com/max/2600/1*NXHmAIJLff5VR27mcrwe_g.png",
+    imageUrl: "/medium/1-nxhmaijlff5vr27mcrwe-g.webp",
     author: {
       name: "Stephen M",
       slug: "stephen-m",
@@ -159,7 +159,7 @@ export const MEDIUM_ARTICLES: Article[] = [
     title: "Free Open-Source Alternatives to Paid Fonts (Tiempos, Helvetica, Proxima Nova) + Zero-CLS Next.js",
     description: "Commercial foundry fonts like Tiempos, Canela, Helvetica, and Proxima Nova look incredible — until you see a four-figure webfont license…",
     slug: "free-open-source-alternatives-to-paid-fonts-tiempos-helvetica-proxima-nova-zero-",
-    imageUrl: "https://cdn-images-1.medium.com/max/1280/1*32BzwtJ-cg5p04tTu0zc3g.png",
+    imageUrl: "/medium/1-32bzwtj-cg5p04ttu0zc3g.webp",
     author: {
       name: "yale studio",
       slug: "yale-studio",
@@ -197,7 +197,7 @@ export const MEDIUM_ARTICLES: Article[] = [
     title: "Next.js Explained: Why It Became the Default React Framework",
     description: "What plain React leaves to you, what Next.js adds on top, and how two of my own apps use it: rendering strategies, file-based routing…",
     slug: "next-js-explained-why-it-became-the-default-react-framework",
-    imageUrl: "https://cdn-images-1.medium.com/max/1400/1*1IkR9n2SfHsK6-2Ej-QDwg.png",
+    imageUrl: "/medium/1-1ikr9n2sfhsk6-2ej-qdwg.webp",
     author: {
       name: "Pratham Shah",
       slug: "pratham-shah",
@@ -216,7 +216,7 @@ export const MEDIUM_ARTICLES: Article[] = [
     title: "W3.CSS Alerts: Clear Messages With Very Little Code",
     description: "You click “Save” and nothing happens. Did it work? A good alert answers that question before your user has to ask it.",
     slug: "w3-css-alerts-clear-messages-with-very-little-code",
-    imageUrl: "https://cdn-images-1.medium.com/max/1600/1*VsszgSE_v27ljD2cJzbeOg.png",
+    imageUrl: "/medium/1-vsszgse-v27ljd2cjzbeog.webp",
     author: {
       name: "Er Raj Aryan",
       slug: "er-raj-aryan",

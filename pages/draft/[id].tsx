@@ -8,6 +8,7 @@ import { BsBookmarkFill } from "react-icons/bs";
 import Header from "../../components/Header";
 import ShareMenu from "../../components/ShareMenu";
 import ReadingProgress from "../../components/ReadingProgress";
+import SafeImage from "../../components/SafeImage";
 import { formatDate, readingTime, tagSlug } from "../../lib/posts";
 import {
   useArticleFont,
@@ -102,6 +103,25 @@ function renderBody(body: string) {
     }
     if (line.startsWith("- ")) {
       list.push(line.slice(2));
+      return;
+    }
+    const image = line.trim().match(/^!\[(.*?)\]\((.*?)\)$/);
+    if (image) {
+      flushList(`list-${index}`);
+      elements.push(
+        <figure key={index} className="my-6">
+          <SafeImage
+            src={image[2]}
+            alt={image[1]}
+            className="w-full rounded-lg object-cover"
+          />
+          {image[1] && (
+            <figcaption className="mt-2 text-center text-xs text-gray-500 dark:text-gray-400">
+              {image[1]}
+            </figcaption>
+          )}
+        </figure>
+      );
       return;
     }
     flushList(`list-${index}`);
@@ -237,9 +257,8 @@ export default function DraftPage() {
         </div>
 
         {draft.imageUrl && (
-          <img
+          <SafeImage
             src={draft.imageUrl}
-            alt=""
             className="mt-8 max-h-[480px] w-full rounded-lg object-cover"
           />
         )}

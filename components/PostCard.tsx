@@ -14,6 +14,7 @@ import {
 import { useBookmarks, useClaps } from "../lib/store";
 import { useI18n } from "../lib/i18n";
 import { useTranslatedText } from "../lib/translate";
+import SafeImage from "./SafeImage";
 
 interface Props {
   article: Article;
@@ -54,9 +55,9 @@ export default function PostCard({ article, showImage = true }: Props) {
       <div className="flex flex-col-reverse gap-5 sm:flex-row sm:gap-8">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 text-xs text-gray-700 dark:text-gray-300">
-            <img
+            <SafeImage
               src={article.author.imageUrl}
-              alt=""
+              fallback="/avatar.svg"
               className="h-6 w-6 rounded-full object-cover"
             />
             {article.source === "sanity" ? (
@@ -156,9 +157,8 @@ export default function PostCard({ article, showImage = true }: Props) {
         </div>
 
         {showImage && (
-          <img
+          <SafeImage
             src={article.imageUrl}
-            alt=""
             className="h-48 w-full rounded object-cover sm:h-32 sm:w-52"
           />
         )}

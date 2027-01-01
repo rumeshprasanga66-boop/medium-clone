@@ -34,6 +34,13 @@ Next.js 12 (pages router) + TypeScript + Tailwind + Sanity + Firebase Auth.
 - Comments fall back to local storage when the Sanity write token is unavailable.
 - Firebase Google sign-in requires the runtime host to be authorized in the Firebase console. The preview host is not in `authorizedDomains`, so the popup fails with `auth/unauthorized-domain`; `lib/authErrors.ts` maps auth codes and `components/GoogleDomainNotice.tsx` shows the exact host plus a Firebase console link. Google sign-in works on `localhost` because that domain is already authorized.
 
+## Images
+
+- `public/medium/` holds the cover images for the curated Medium stories. They were copied out of `cdn-images-1.medium.com` because that CDN answers 403 to hotlinked requests, which left every card thumbnail broken. `lib/mediumArticles.ts` points at the local files.
+- `components/SafeImage.tsx` wraps `<img>` and swaps in `placeholder.svg` (or `avatar.svg`) when a source fails, so a dead remote URL never leaves an empty box.
+- `pages/write.tsx` accepts a cover image by file picker, drag and drop, or clipboard paste. The image is resized to 1600px on the long edge and re-encoded on the client (WebP, falling back to JPEG) before it goes into the draft, because drafts live in `localStorage`.
+- Draft bodies render `![alt](url)` lines as images in `pages/draft/[id].tsx`.
+
 ## Cloudflare Workers deployment
 
 - Branch: `cloudflare-workers`. The Worker is live at `https://medium-clone.rumeshprasanga66.workers.dev` and `https://medium.ideawrot.online` (account `Rumeshprasanga66@gmail.com's Account`).

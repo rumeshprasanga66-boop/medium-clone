@@ -1,9 +1,10 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { nanoid } from "nanoid";
 import Header from "../components/Header";
+import SafeImage from "../components/SafeImage";
 import { useAppContext } from "../components/context";
 import { Draft, formatDate, readingTime } from "../lib/posts";
 import { useDrafts } from "../lib/store";
@@ -17,6 +18,57 @@ const EMPTY = {
   imageUrl: "",
 };
 
+const COVER_MAX_EDGE = 1600;
+const COVER_MAX_LENGTH = 900_000;
+
+function loadImageElement(file: File): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => {
+      URL.revokeObjectURL(url);
+      resolve(image);
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("decode-failed"));
+    };
+    image.src = url;
+  });
+}
+
+/**
+ * Covers are stored inside the draft (localStorage), so shrink them on the
+ * client before they ever reach the draft record.
+ */
+async function fileToCoverDataUrl(file: File): Promise<string> {
+  const image = await loadImageElement(file);
+  const scale = Math.min(
+    1,
+    COVER_MAX_EDGE / Math.max(image.width, image.height)
+  );
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(image.width * scale));
+  canvas.height = Math.max(1, Math.round(image.height * scale));
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("canvas-unavailable");
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+  let quality = 0.85;
+  let dataUrl = canvas.toDataURL("image/webp", quality);
+  if (!dataUrl.startsWith("data:image/webp")) {
+    dataUrl = canvas.toDataURL("image/jpeg", quality);
+  }
+  while (dataUrl.length > COVER_MAX_LENGTH && quality > 0.4) {
+    quality -= 0.15;
+    dataUrl = canvas.toDataURL("image/webp", quality);
+    if (!dataUrl.startsWith("data:image/webp")) {
+      dataUrl = canvas.toDataURL("image/jpeg", quality);
+    }
+  }
+  return dataUrl;
+}
+
 export default function Write() {
   const router = useRouter();
   const { t, locale } = useI18n();
@@ -24,7 +76,43 @@ export default function Write() {
   const { drafts, saveDraft, deleteDraft, setPublished } = useDrafts();
   const [form, setForm] = useState(EMPTY);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
+  const [coverBusy, setCoverBusy] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  async function applyCoverFile(file: File) {
+    if (!file.type.startsWith("image/")) {
+      setNotice({ tone: "error", text: t("write.coverInvalid") });
+      return;
+    }
+    setCoverBusy(true);
+    try {
+      const dataUrl = await fileToCoverDataUrl(file);
+      update("imageUrl", dataUrl);
+      setNotice({ tone: "ok", text: t("write.coverReady") });
+    } catch {
+      setNotice({ tone: "error", text: t("write.coverInvalid") });
+    } finally {
+      setCoverBusy(false);
+    }
+  }
+
+  function handleCoverDrop(event: React.DragEvent<HTMLDivElement>) {
+    event.preventDefault();
+    setDragging(false);
+    const file = event.dataTransfer.files?.[0];
+    if (file) void applyCoverFile(file);
+  }
+
+  function handlePaste(event: React.ClipboardEvent<HTMLDivElement>) {
+    const file = Array.from(event.clipboardData?.files || []).find((item) =>
+      item.type.startsWith("image/")
+    );
+    if (!file) return;
+    event.preventDefault();
+    void applyCoverFile(file);
+  }
 
   useEffect(() => {
     const id = typeof router.query.id === "string" ? router.query.id : null;
@@ -57,7 +145,7 @@ export default function Write() {
 
   function buildDraft(published: boolean): Draft | null {
     if (!form.title.trim() || !form.body.trim()) {
-      setNotice(t("write.noticeMissing"));
+      setNotice({ tone: "error", text: t("write.noticeMissing") });
       return null;
     }
     const existing = drafts.find((item) => item.id === editingId);
@@ -76,14 +164,17 @@ export default function Write() {
       published,
       authorName: existing?.authorName || user?.displayName || "You",
     };
-    saveDraft(draft);
+    if (!saveDraft(draft)) {
+      setNotice({ tone: "error", text: t("write.storageFull") });
+      return null;
+    }
     setEditingId(draft.id);
     return draft;
   }
 
   function handleSave() {
     const draft = buildDraft(false);
-    if (draft) setNotice(t("write.noticeSaved"));
+    if (draft) setNotice({ tone: "ok", text: t("write.noticeSaved") });
   }
 
   function handlePublish() {
@@ -125,7 +216,7 @@ export default function Write() {
               className="mt-4 w-full border-b border-gray-200 bg-transparent pb-3 text-lg text-gray-700 outline-none placeholder:text-gray-400 dark:border-gray-800 dark:text-gray-300"
             />
 
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <div className="mt-5">
               <label className="text-xs text-gray-500 dark:text-gray-400">
                 {t("write.topicsLabel")}
                 <input
@@ -135,10 +226,86 @@ export default function Write() {
                   className="mt-1 w-full rounded border border-gray-300 bg-transparent px-3 py-2 text-sm text-gray-900 outline-none focus:border-gray-900 dark:border-gray-700 dark:text-gray-100"
                 />
               </label>
-              <label className="text-xs text-gray-500 dark:text-gray-400">
+            </div>
+
+            <div
+              className="mt-5"
+              onDragOver={(event) => {
+                event.preventDefault();
+                setDragging(true);
+              }}
+              onDragLeave={() => setDragging(false)}
+              onDrop={handleCoverDrop}
+              onPaste={handlePaste}
+            >
+              <span className="text-xs text-gray-500 dark:text-gray-400">
                 {t("write.coverLabel")}
+              </span>
+              <div
+                className={`mt-1 rounded-lg border border-dashed p-3 transition-colors ${
+                  dragging
+                    ? "border-green-600 bg-green-50 dark:bg-green-900/20"
+                    : "border-gray-300 dark:border-gray-700"
+                }`}
+              >
+                {form.imageUrl ? (
+                  <div>
+                    <SafeImage
+                      src={form.imageUrl}
+                      className="max-h-56 w-full rounded object-cover"
+                    />
+                    <div className="mt-2 flex flex-wrap items-center gap-4 text-xs">
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="text-green-700 hover:underline dark:text-green-400"
+                      >
+                        {t("write.coverReplace")}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => update("imageUrl", "")}
+                        className="text-red-600 hover:underline"
+                      >
+                        {t("write.coverRemove")}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={coverBusy}
+                    className="flex w-full flex-col items-center gap-1 py-6 text-sm text-gray-700 disabled:opacity-60 dark:text-gray-300"
+                  >
+                    <span className="font-medium">
+                      {coverBusy
+                        ? t("write.coverProcessing")
+                        : t("write.coverUpload")}
+                    </span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400">
+                      {t("write.coverDrop")}
+                    </span>
+                  </button>
+                )}
+              </div>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  if (file) void applyCoverFile(file);
+                  event.target.value = "";
+                }}
+              />
+              <label className="mt-2 block text-xs text-gray-500 dark:text-gray-400">
+                {t("write.coverOrUrl")}
                 <input
-                  value={form.imageUrl}
+                  value={
+                    form.imageUrl.startsWith("data:") ? "" : form.imageUrl
+                  }
                   onChange={(event) => update("imageUrl", event.target.value)}
                   placeholder={t("write.coverPlaceholder")}
                   className="mt-1 w-full rounded border border-gray-300 bg-transparent px-3 py-2 text-sm text-gray-900 outline-none focus:border-gray-900 dark:border-gray-700 dark:text-gray-100"
@@ -155,8 +322,14 @@ export default function Write() {
             />
 
             {notice && (
-              <p className="mt-3 text-sm text-green-700 dark:text-green-400">
-                {notice}
+              <p
+                className={`mt-3 text-sm ${
+                  notice.tone === "error"
+                    ? "text-red-600 dark:text-red-400"
+                    : "text-green-700 dark:text-green-400"
+                }`}
+              >
+                {notice.text}
               </p>
             )}
 

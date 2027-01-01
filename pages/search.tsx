@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { FiSearch } from "react-icons/fi";
 import Header from "../components/Header";
+import SafeImage from "../components/SafeImage";
 import PostCard from "../components/PostCard";
 import FollowButton from "../components/FollowButton";
 import {
@@ -137,8 +138,9 @@ export default function Search({ articles }: Props) {
               >
                 <Link href={`/author/${person.slug}`}>
                   <div className="flex cursor-pointer items-center gap-4">
-                    <img
+                    <SafeImage
                       src={person.imageUrl}
+                      fallback="/avatar.svg"
                       alt=""
                       className="h-12 w-12 rounded-full object-cover"
                     />

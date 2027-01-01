@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 import Head from "next/head";
 import Link from "next/link";
 import Header from "../components/Header";
+import SafeImage from "../components/SafeImage";
 import PostCard from "../components/PostCard";
 import FollowButton from "../components/FollowButton";
 import { Article, fetchArticles } from "../lib/posts";
@@ -74,8 +75,9 @@ export default function Following({ articles }: Props) {
             >
               <Link href={`/author/${author.slug}`}>
                 <div className="flex cursor-pointer items-center gap-4">
-                  <img
+                  <SafeImage
                     src={author.imageUrl}
+                    fallback="/avatar.svg"
                     alt=""
                     className="h-12 w-12 rounded-full object-cover"
                   />

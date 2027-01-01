@@ -13,14 +13,15 @@ function readValue<T>(key: string, fallback: T): T {
   }
 }
 
-export function writeValue<T>(key: string, value: T) {
-  if (typeof window === "undefined") return;
+export function writeValue<T>(key: string, value: T): boolean {
+  if (typeof window === "undefined") return false;
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    return;
+    return false;
   }
   window.dispatchEvent(new Event(STORE_EVENT));
+  return true;
 }
 
 export function useStoredState<T>(key: string, fallback: T) {
@@ -147,13 +148,16 @@ export function useDrafts() {
   const [drafts, setDrafts] = useStoredState<Draft[]>("medium.drafts", []);
 
   const saveDraft = useCallback(
-    (draft: Draft) =>
-      setDrafts((previous) => {
-        const exists = previous.some((item) => item.id === draft.id);
-        return exists
-          ? previous.map((item) => (item.id === draft.id ? draft : item))
-          : [draft, ...previous];
-      }),
+    (draft: Draft) => {
+      const previous = readValue<Draft[]>("medium.drafts", []);
+      const exists = previous.some((item) => item.id === draft.id);
+      const next = exists
+        ? previous.map((item) => (item.id === draft.id ? draft : item))
+        : [draft, ...previous];
+      const stored = writeValue("medium.drafts", next);
+      if (stored) setDrafts(next);
+      return stored;
+    },
     [setDrafts]
   );
 
